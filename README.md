@@ -1,4 +1,6 @@
-# NeomonNXT
+# Neomon NXT - UE5 MMORPG
+
+<img width="1983" height="793" alt="Neomon NXT Ultra-Wide Creature Team" src="https://github.com/user-attachments/assets/2b05e612-6e5e-44cd-aa7d-0b3ef5fde225" />
 
 ## Your partner. Your path.
 
