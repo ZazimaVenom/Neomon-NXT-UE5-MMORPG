@@ -1,0 +1,49 @@
+Neomon NXT 1.11.1-uhtfix — validation record
+Date: 2026-10-07
+
+Reported failure
+The supplied Log(20261007-151347).txt records one source diagnostic:
+NeomonNXTSettings.h(24): AllowedClasses="SoundBase" is not a valid long
+class path. UE5.8.3 Unreal Header Tool requests /Script/Engine.SoundBase.
+The build stops at Header Tool, before C++ compilation.
+
+Correction and preserved scope
+- SoundEffectOverrides now uses AllowedClasses="/Script/Engine.SoundBase".
+- Compared every Source file against the delivered 1.11.0 ZIP: this metadata
+  value is the only runtime/editor source change; no Source files are missing.
+- All 2,338 Resources files are byte-identical to the delivered 1.11.0 payload.
+- Field party HUD, NeoLab, healing, shop/currency art and SFX remain included.
+- The source validator now checks reflected class metadata for long object
+  paths. It validates path shape, not whether an Unreal class exists.
+
+Fresh checks for this correction
+- test_compile_surface.py: 24 regression fixtures passed, including the exact
+  reported short-class-name failure, valid class lists and false positives.
+- validate_compile_surface.py: 10 checks passed across 172 C++ files;
+  zero failures.
+- test_unity_compile.py: 2 tests passed; 1 optional untouched-baseline
+  comparison skipped. These are focused compiler probes, not an Unreal build.
+- test_sprite_init_compile.py: 3 focused compiler probes passed.
+- validate_plugin.py --source-update --retained-firewall (working tree):
+  182 checks passed, 11 retained-asset checks skipped, 0 warnings, 0 errors.
+
+Package verification
+The release packager verifies ZIP CRCs, every manifest file size and SHA-256,
+complete Source coverage, the corrected metadata, version 37 / 1.11.1-uhtfix,
+8 NeoCare artwork images, 14 original SFX, 145 collision masks,
+2,048 tamer frames and 64 tamer sheets before publishing the ZIP.
+The extracted cumulative update is also checked with:
+python Tools/validate_plugin.py --source-update --retained-firewall
+Extracted update result: 181 checks passed, 12 retained-asset checks skipped,
+0 warnings, 0 errors. The additional skip is installed original map art,
+which is intentionally retained from the full installation. See the included
+Docs/VALIDATION.md for the full recorded result.
+
+Limits
+No Unreal Engine installation/toolchain is available here. A corrected UHT
+run, full UE5.8 C++ build, Editor playtest and cook have not been performed.
+The supplied log cannot establish whether later C++ compilation has errors.
+Earlier gameplay test evidence is retained in VALIDATION_1.11.0.txt; those
+unchanged gameplay suites were not rerun for this metadata-only correction.
+The source update retains installed original map/creature artwork and BGM.
+Checks for those omitted bytes remain explicitly skipped, not marked passed.

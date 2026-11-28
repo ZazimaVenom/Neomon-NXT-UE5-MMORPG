@@ -1,0 +1,44 @@
+Neomon NXT 1.13.3-native-build validation
+
+Evidence
+- Pasted text(2).txt: empty packaging target list; BuildCookRun requests
+  -build -clean but proceeds to cooking with no native Game build stage.
+- The preceding BUILD SUCCESSFUL is the Turnkey SDK check.
+- The supplied output ends during cooking and does not show packaged launch.
+
+Changed in this version
+- Tools/NativeHost.ps1: safe native project targets/host module installation.
+- Tools/Build_Windows.ps1: explicit clean/build Editor and Game stages.
+- Tools/NativeBuildChecks.ps1: matching fresh receipt/executable, runtime
+  resource dependencies, archived executable hash verification.
+- PowerShell fixture suite, installation documents, descriptor version.
+- No new gameplay C++ changes beyond the included 1.13.2 startup hardening.
+
+Executed successfully in this environment
+- validate_compile_surface.py: 10 checks across 186 C++ files.
+- test_compile_surface.py: 30 regression tests.
+- test_packaged_startup.py: 3 regression tests (portable C++ fake-API harness,
+  11 normal material-lifecycle scenarios and 5 negative mutation controls).
+
+Reviewed
+- Independent review of latest packaging output and native target design.
+- PowerShell 5.1 syntax/API usage, path quoting, backups, idempotence,
+  refusal to overwrite custom code and nonzero native-tool exit handling.
+- Generated TargetRules/ModuleRules against Epic's UE5.8 documentation.
+- Receipt resource checks against actual NeomonNXTRuntime.Build.cs entries.
+- Focused runtime startup audit: no additional evidenced fatal/exit path.
+
+Not executed here
+- Test_NativeBuild.ps1: no PowerShell runtime available.
+- Windows Build.bat/Clean.bat/RunUAT execution.
+- Unreal 5.8 C++ compilation/linking, cooking, packaging or game launch.
+
+Archive construction checks
+- Both distributions are classic ZIPs (not split archives).
+- CRC test, no duplicate entries and SHA-256 verification of every payload
+  entry are required by the packaging script before publishing.
+- Cumulative update retains the previous distribution's asset scope; the
+  small patch preserves already installed artwork and cooked source assets.
+
+This is an evidenced build-path correction. It is not proof that the
+unobserved silent Windows launch failure is resolved.

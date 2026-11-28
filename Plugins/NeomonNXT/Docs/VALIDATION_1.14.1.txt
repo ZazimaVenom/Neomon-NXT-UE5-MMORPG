@@ -1,0 +1,33 @@
+Neomon NXT 1.14.1 compile correction — 2026-10-09
+
+EVIDENCE
+Read all 3,084 lines of uploaded Log(20261009-061115).txt.
+Exactly one actual C++ diagnostic: C2039 in NeomonNXTWorldChatWidget.cpp:106.
+SetScrollBarThickness does not exist on UScrollBox.
+UHT completed successfully: UE5.8.3, 104 generated files.
+The engine build stopped at 93/97 reported actions; full link/build is not proven.
+
+FIX
+Use UScrollBox::SetScrollbarThickness(FVector2D(4, 4)).
+Cross-checked the API spelling against Epic's UE5.8 UScrollBox reference.
+Source comparison against the delivered 1.14.0 ZIP confirms this is the only changed
+native C++ line. All new gameplay, networking and native UI behavior is retained.
+Descriptor updated to version 50 / 1.14.1-world-chat-compile-fix.
+
+CHECKS
+Tools/test_world_chat_scrollbar_api.py: 2 tests passed.
+- Compiles the actual source statement against the documented API surface and checks
+  both thickness values remain 4.
+- Restoring the original misspelling fails compilation as expected.
+Tools/validate_compile_surface.py: 12 checks passed, zero failures.
+Tools/validate_plugin.py: 200 full-install checks passed, zero warnings/errors,
+zero skipped asset checks. See Docs/VALIDATION.md.
+ZIP CRC and per-file SHA-256 verified; merging its source over baseline matches
+all intended working source bytes.
+
+LIMITS
+The focused C++ harness uses a minimal API declaration, not Unreal engine headers.
+Unreal Engine is unavailable here, so corrected UBT/UHT compilation, full linking,
+Editor/packaged launch and live multiplayer have not been run in this environment.
+Previous 1.14.0 portable gameplay results remain recorded in VALIDATION_1.14.0.txt;
+unchanged gameplay suites were not rerun solely for this one-call API correction.

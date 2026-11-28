@@ -1,0 +1,87 @@
+NEOMON NXT 1.16.0 COMMUNITY — VALIDATION RECORD
+
+COMPILE FIX 1 (PLUGIN REVISION 54)
+The supplied Log(20261009-171649).txt reports 12 compiler diagnostics:
+8 C4459 shadow errors and 4 C2248 protected-access errors. All reported
+source sites are corrected. Its UnrealHeaderTool step completed before the
+original C++ build failed; this is evidence for the original upload only.
+
+Fresh checks for this correction:
+- Plugin validator: 200 passed, 0 warnings, 0 errors; 4 asset scopes skipped.
+- Compile-surface validator: 15 checks passed, 0 failures. Three new guards
+  cover the reported social imports, HUD shadowing and protected access.
+- Python regression suite: 81 discovered, 80 passed, 1 historical-baseline
+  comparison skipped. This includes 11 focused compile-regression tests.
+- Social policy core: 322 checks passed with -Wshadow and -Werror enabled.
+- Live invitation authority: 48 runtime checks, including configured/default
+  battle class selection and the no-GameMode fallback. The portable GameMode
+  now enforces protected member access; a deliberately broken direct access
+  fails C++ compilation as expected.
+- Friendly settlement: 28 checks passed. Same-map rival simulation: 23 passed.
+
+See COMPILE_FIX_1.16.0.txt for the correction details and rebuild steps.
+The corrected source still requires an actual UE5.8 Windows build; no full
+Unreal compilation, cooking or multiplayer pass is claimed by these checks.
+
+ORIGINAL COMMUNITY UPDATE VALIDATION (BEFORE COMPILE FIX 1)
+
+BASELINE
+All 19 uploaded RAR volumes were present. Native UNRAR extracted the complete
+v1.15.1 archive with exit code 0 and no CRC errors: 16,704 files. All 282 recovered
+Source/Tools files matched the complete extraction byte-for-byte by SHA256.
+Changes use that baseline; no earlier game source was substituted.
+
+EXECUTED IN THE LINUX EDITING ENVIRONMENT
+- Tools/validate_plugin.py --source-update --retained-firewall:
+  197 checks passed, 0 warnings, 0 errors; 4 retained-asset byte checks skipped.
+- Tools/validate_compile_surface.py: 12 structural source checks passed.
+  This scans reflected/network types, source syntax hazards and known UE5.8
+  compiler regressions. It is NOT an Unreal compilation.
+- Python integration/regression suite: 68 tests run, 67 passed and one
+  optional historical pre-fix baseline comparison skipped (that historical
+  source was not supplied; v1.15.1 already includes the earlier fixes).
+- Tools/run_core_tests.sh: all 36 portable C++ core suites passed with
+  -std=c++17 -Wall -Wextra -Werror -pedantic.
+- Shared production social/clan policy: 322 role, permission and limit checks.
+- Shared production trade arithmetic: 22,176 conservation, capacity and
+  currency boundary checks.
+- Extracted actual unranked authority methods: 45 consent, ignore, ownership,
+  replay, expiry and race checks against portable Unreal doubles.
+- Extracted actual Friendly settlement: 28 paired result publication, failure
+  retry, reconnect and state-preservation checks against portable doubles.
+- Extracted actual same-map rival simulation: 23 eligibility, paired-result,
+  restored snapshot and cooldown checks.
+- Extracted actual WORLD chat methods: 81 checks including stable-account
+  ignore filters, queued client messages and presence announcements.
+- Actual POSIX atomic replacement method: 19 real-file open/fsync/rename checks.
+  The Windows branch is not executed here.
+- Three new 1536x1024 PNG assets decoded and visually inspected. Canonical
+  source paths, native load paths, importer, editor menu and cooking linkage
+  checked by Tools/validate_community_assets.py.
+- Independent review covered trade journal replay, stale offers, duplicate
+  requests, overflow, offline sellers, ownership restrictions, account deletion
+  and authoritative paired battle settlement.
+
+TEST FIXTURES MAINTAINED
+The existing campaign readiness extraction fixture had drifted before this
+change: v1.15.1 already implemented IsFieldInputBlocked in .cpp. It now extracts
+that real method and its presentation predicate. WORLD chat doubles include the
+new immutable sender account ID and exercise ignore filtering. The NeoCare art
+validator remains strict for its eight original assets; community artwork has
+its own exact three-asset validator. The rival guard check follows the new shared
+live-battle set rather than relying on a retired local variable name.
+
+ADDED UNREAL AUTOMATION TESTS — NOT RUN HERE
+- NeomonNXT.Community.Social.AtomicDatabaseInvariantsAndRoundTrip.
+- NeomonNXT.Trading.Persistence.PartialCommitRecoveryAndStaleSaveFence.
+- NeomonNXT.Community.Unranked.OwnershipSnapshotsSettlementAndForfeit.
+See the actual test declarations in Source/NeomonNXTRuntime/Private/Tests.
+
+REQUIRED ON THE INSTALLED ENGINE — STILL PENDING
+UnrealBuildTool/UHT compilation on UE5.8, Win64 Editor and Game builds, cooking,
+Windows filesystem behavior, packaged startup, actual UMG layout/input rendering,
+real network replication with two or more players, host restart recovery and
+playtesting the full feature flows. Follow Docs/UPGRADE_1.16.0.md.
+
+These source/portable checks support the implementation, but do not establish
+100% production readiness or substitute for those engine and live-client tests.

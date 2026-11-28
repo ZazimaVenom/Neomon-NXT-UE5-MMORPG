@@ -1,0 +1,218 @@
+# Neomon NXT Plugin Validation — PASS
+
+- Mode: **cumulative source update**
+- Checks passed: **200**
+- Skipped asset checks: **4**
+- Warnings: **0**
+- Errors: **0**
+
+## Passed
+- ✅ **Plugin descriptor** — Neomon NXT, content-enabled
+- ✅ **Module NeomonNXTRuntime** — expected Runtime, got Runtime
+- ✅ **Module NeomonNXTEditor** — expected Editor, got Editor
+- ✅ **Editor UMG linkage** — Direct UMG dependency resolves UWidgetComponent construction in editor rendering tests
+- ✅ **Plugin dependency Paper2D** — enabled
+- ✅ **Plugin dependency CommonUI** — enabled
+- ✅ **Plugin dependency EnhancedInput** — enabled
+- ✅ **Species capacity** — 502 slots
+- ✅ **Supplied species split** — 370 supplied + 132 reserved content slots
+- ✅ **Species IDs** — all unique
+- ✅ **Evolution graph** — 505 routes
+- ✅ **Evolution targets** — all resolve
+- ✅ **Playable atlas separation** — 145 real uploaded habitats only; the requested 146th real habitat is not fabricated from a collision mask
+- ✅ **Requested map capacity** — 146 requested slots, 1 real level artwork still missing from upload
+- ✅ **Regions** — {1: 49, 2: 49, 3: 47}
+- ✅ **Wild habitats** — all maps have species pools
+- ✅ **Bundled raw assets** — directory present
+- ✅ **Map source textures** — 145/145 real playable map images present
+- ✅ **Polished map provenance** — 145 art/mask pairs match uploaded bytes, runtime registry and compiled content fingerprint
+- ✅ **Collision masks hidden from Atlas** — groundSource and collisionSource sets are disjoint
+- ✅ **Reviewed collision data coverage** — 145/145 habitats reference their corrected ground-derived CollisionMasks PNG
+- ✅ **Native runtime collision grids** — 145/145 full source-resolution grids have exact byte counts, nonempty walkable areas and zero unused padding
+- ✅ **Mandatory collision mask files** — 145/145 newly supplied PNG masks present at exact source dimensions; never skipped by --source-update
+- ✅ **Native mask pixels and provenance** — 145 source-resolution masks pass independent pixel/grid parity, provenance, spawn and topology checks
+- ✅ **Normal sheets** — 370/370 present
+- ✅ **Normal portraits** — 370/370 present
+- ✅ **CyberParadox sheets** — 370/370 present
+- ✅ **CyberParadox portraits** — 370/370 present
+- ✅ **Shiny sheets** — 370/370 present
+- ✅ **Shiny portraits** — 370/370 present
+- ✅ **Firewall supplied roster** — 370 Firewall forms retain valid availability/source entries; reserved slots remain excluded
+- ✅ **Firewall supplied roster** — All 370 species remain reachable in valid public habitats, including 39 stage-appropriate coverage additions
+- ✅ **Firewall supplied roster** — All 3,330 Firewall inventory entries retain consistent identities, byte counts, hashes and frame registration metadata
+- ✅ **Four-variety NeoDex catalogue** — 370 playable species and 132 excluded reserved entries
+- ✅ **Four-variety NeoDex catalogue** — Species IDs are unique under Unreal FName comparison
+- ✅ **Four-variety NeoDex catalogue** — Every real species has a name, supported stage and six positive base stats
+- ✅ **Four-variety NeoDex catalogue** — Exactly 1,480 unique Normal / Cyber Paradox / Shiny / Firewall form keys
+- ✅ **Four-variety NeoDex catalogue** — Reserved entries advertise no collectible artwork
+- ✅ **Four-variety NeoDex catalogue** — Each form has its own unique source artwork directory
+- ✅ **Authored combat catalogue** — All 370 supplied species and 132 reserved identities retained
+- ✅ **Authored combat catalogue** — All species IDs, names, stages, artwork, varieties and 505 evolution routes are unchanged
+- ✅ **Authored combat catalogue** — Species IDs remain unique under FName case folding
+- ✅ **Authored combat catalogue** — 29 unique canonical skill IDs
+- ✅ **Authored combat catalogue** — Every legacy equipped or inherited skill ID resolves
+- ✅ **Authored combat catalogue** — Every catalogue slot has a recognized affinity, element and combat role
+- ✅ **Authored combat catalogue** — Reserved entries remain unavailable, Neutral and Unbound
+- ✅ **Authored combat catalogue** — Early forms are Unbound while retaining their own elemental identity
+- ✅ **Authored combat catalogue** — All 370 supplied species have distinct six-stat base profiles
+- ✅ **Authored combat catalogue** — All six base stats are positive, bounded integers
+- ✅ **Authored combat catalogue** — Every supplied species has four distinct canonical starting skills
+- ✅ **Authored combat catalogue** — Every supplied species can use physical ATK/DEF and special INT/INT damage
+- ✅ **Authored combat catalogue** — Every supplied species has primary-element skill coverage
+- ✅ **Authored combat catalogue** — Every supplied species has Neutral skill coverage against elemental resistance
+- ✅ **Authored combat catalogue** — Canonical skills use the shared 145%/155% power and stage-based SP policy
+- ✅ **Authored combat catalogue** — Every skill has a readable name and truthful damage explanation
+- ✅ **Authored combat catalogue** — Attack remains the free basic action; no redundant Struggle skill
+- ✅ **Authored combat catalogue** — Basic Attack is 100% power, free, physical and Neutral
+- ✅ **Authored combat catalogue** — The authored affinity cycle is Warden > Ravager > Cipher > Warden
+- ✅ **Authored combat catalogue** — Element matchup metadata is complete
+- ✅ **Authored combat catalogue** — Cyborg species retain varied creature themes instead of a blanket Electric assignment
+- ✅ **Authored combat catalogue** — Named elemental exemplars and cyborg ice identity match their authored themes
+- ✅ **Authored combat catalogue** — Generated runtime catalogues exactly match the reviewed authoring tables
+- ✅ **NeoLab and shop artwork** — 34 asset/import/provenance checks; all supplied bytes are mandatory
+- ✅ **Community, clans and trading artwork** — 13 asset/import/provenance checks; all supplied bytes are mandatory
+- ✅ **Original sound effects** — 48 asset/import/provenance checks; all supplied bytes are mandatory
+- ✅ **64-style tamer roster** — 6,541 content checks; all 2,048 direction frames and 64 sheets mandatory and verified
+- ✅ **Map soundtrack mapping** — all exploration/combat refs map to original inventory names
+- ✅ **No join password** — explicitly documented in runtime/UI
+- ✅ **Admin host gate** — AdminHostPassword present
+- ✅ **Host-and-play** — single explicit Unreal listen travel URL used
+- ✅ **Admission control** — capacity gate + in-engine account RPC authentication present
+- ✅ **Combat command set** — no Struggle action
+- ✅ **UHT-safe replicated profile** — no TMap/TSet inside replicated FNeomonPlayerProfile
+- ✅ **Replicated inventory representation** — inventory uses replication-safe FNeomonInventoryEntry array
+- ✅ **No external account HTTP modules** — runtime Build.cs has no HTTP/HTTPServer account dependency
+- ✅ **UE5.8 editor Projects linkage** — NeomonNXTEditor links Projects for IPluginManager
+- ✅ **In-engine account SaveGame** — host account database uses Unreal USaveGame slot NeomonNXT_Accounts
+- ✅ **No external/token account system** — no HTTP endpoint, auth port, signing secret, session token, or travel-token symbols remain
+- ✅ **Portable password crypto** — password hashing uses self-contained SHA-256/HMAC/PBKDF2 and cannot hit an unimplemented platform SHA stub
+- ✅ **Gameplay spawn/RPC auth gate** — account RPC authenticates before spawn and gameplay RPCs are gated
+- ✅ **GameInstance-independent MainMenu networking** — host/join UI works with any UGameInstance; no brittle custom GameInstance cast
+- ✅ **Single listen travel path** — host uses OpenLevel listen URL only; no overlapping EnableListenServer pre-call
+- ✅ **PlayerState RPC auth gate** — 17/17 PlayerState Server RPCs require authenticated profile; transformations share authority/account/battle gate
+- ✅ **AI rival UBoxComponent completeness** — BoxComponent header included before Bounds access
+- ✅ **Battle widget shadow safety** — no UWidget::Slot shadowing in member code
+- ✅ **HUD TObjectPtr page construction** — page builder returns raw pointer for TObjectPtr assignment
+- ✅ **UE5.8 editable text box styling** — no removed UEditableTextBox::SetBackgroundColor calls
+- ✅ **TSubclassOf spawn resolution** — TSubclassOf values normalized with .Get() before ternaries
+- ✅ **UE5.8 ToolMenus availability** — uses IToolMenusModule::IsAvailable
+- ✅ **UE5.8 FString TrimCharInline** — passes required bool* parameter
+- ✅ **UHT property metadata syntax** — no metadata keys appear outside meta=(...)
+- ✅ **UE5.8 actor net setters** — no deprecated direct actor net-setting assignments
+- ✅ **Server RPC implementations** — 42/42 present
+- ✅ **Client RPC implementations** — 14/14 present
+- ✅ **NetMulticast RPC implementations** — 0/0 present
+- ✅ **Playable-map runtime asset path** — runtime resolves only dedicated repaired SP_PlayMap assets; legacy collision-polluted SP_Map slots are never rendered
+- ✅ **Map orientation** — front-facing +90 Paper2D roll + mirrored local X + +90 top-down camera yaw reproduces source up/down and left/right on screen
+- ✅ **Tamer directional facing** — authored left/right frames remain direct under the compensated top-down camera/sprite handedness transform
+- ✅ **No-drift field movement** — release/menu state clears velocity/input and uses near-instant braking with a controlled handheld-RPG walk speed
+- ✅ **Walk animation stop/start** — tamer walk flipbook plays only while moving/input is active and stops when stationary
+- ✅ **Collision-mask movement enforcement** — hidden collision grid is queried by field movement/server correction
+- ✅ **Sprite alpha and depth defaults** — masked field sprites retain alpha silhouettes and independent visual planes while participating in cel-shading Custom Depth
+- ✅ **Global Custom Depth policy** — all eligible primitive types are enabled independently of legacy false settings, with stencil IDs preserved and renderer mode 3 enforced
+- ✅ **Loaded, spawned and streamed depth coverage** — world lifecycle, spawn, streaming and render-state hooks plus bounded late-component revisits maintain depth participation
+- ✅ **Shipping depth configuration** — new defaults enable the stencil-capable pass and runtime source contains no explicit depth opt-outs
+- ✅ **Existing-level depth migration** — editor command applies the same world policy and persists the project renderer setting
+- ✅ **Atlas playable-only content** — Atlas enumerates real map registry and uses canonical textures only after the current complete import
+- ✅ **Framework source surfaces** — 7 critical surfaces present
+- ✅ **Walking-only wild encounters** — no wild-battle button RPC remains; server encounter rolls are distance/step driven
+- ✅ **Walkable map presentation** — map sprite is front-facing on XY, normalized, and handedness-corrected at runtime
+- ✅ **Field camera zoom** — orthographic follow camera supports mouse-wheel zoom
+- ✅ **Exploration-first HUD** — menu collapses during exploration; Escape closes it while Tamer Studio retains M text entry and Tab focus navigation
+- ✅ **Visual UI thumbnails** — animated partner portraits, Atlas map thumbnails, and tamer thumbnails use imported content
+- ✅ **HUD widget shadow safety** — no member-function local named Slot can hide UWidget::Slot under warnings-as-errors
+- ✅ **Follower trail behavior** — follower uses a collision-free recorded trail instead of occupying the player position
+- ✅ **Battle presentation animation** — server turn events drive client lunge/hit/damage/effect animation
+- ✅ **Presentation polish import** — 18 canonical UI/farm/shop/battle-effect source assets are present and have a dedicated fast importer
+- ✅ **Map safe spawn metadata** — 145/145 real habitats have collision-derived safe spawn coordinates
+- ✅ **Per-client habitat isolation** — one client-local renderer owns the active map; legacy zone surfaces are hidden
+- ✅ **True top-down field camera** — map/tamer/follower use the compensated source-image orientation under the overhead camera
+- ✅ **Readable field character scale** — larger tamer/follower defaults and closer top-down zoom are configured
+- ✅ **Runtime habitat recovery** — map sprite fallback + per-map safe spawn are applied without rebuilding PublicWorld
+- ✅ **Canonical map-zone identity recovery** — legacy PublicWorld map ids recover from deterministic actor names/grid
+- ✅ **Stable generated map identity** — level builder no longer reruns construction after assigning MapId/MapSprite
+- ✅ **Legacy field visual migration** — existing projects using v1.2.2 visual defaults auto-upgrade at runtime
+- ✅ **Exact shared collision geometry** — world/private movement uses no-copy native masks and continuous disk/blocked-cell intersections; sparse rim probes are gone
+- ✅ **Paper2D pixel scale and pivot registration** — cooked baked vertices and atlas UVs preserve pixel scale/pivot independently of texture LOD; public/private render and collision share image-center compensation without editor-only APIs
+- ✅ **Artwork-owned field boundaries** — legacy rectangular walls are disabled and arbitrary border/spawn insets cannot clip authored paths
+- ✅ **Reachable campaign placement** — 24-unit deterministic graph validates entire footprint-swept edges and only marks successfully reached cells visited
+- ✅ **Predictive and authoritative swept movement** — public/private movement checks actual travel segments and no minimum45-unit lookahead adds invisible padding
+- ✅ **Verified native map repair** — repair checks all mask pixels against shipping bits before mutations, refreshes exact ground pixels and saves centered untrimmed pixel-scale sprites
+- ✅ **UE5.8 TArray RemoveAt shrinking enum** — no obsolete bool third arguments remain
+- ✅ **Named screen BGM identities** — 12 distinct named UI/battle/result tracks match original inventory exactly
+- ✅ **Targeted music repair** — 33-track inventory, editor command and persisted SoundWave looping are wired
+- ✅ **Private Season roster contract** — sixteen saved competitors, eight fixtures and a private scheduled opponent
+- ✅ **Private Season calendar and settlement** — fictional calendar, paid-period fences and dedicated battle settlement are wired
+- ✅ **Season saved decisions** — battle checkpoint, queued command restoration and stale battle/turn guards exist
+- ✅ **Permanent owner Season archive** — durable week records and owner-requested paging are connected
+- ✅ **Season generated artwork** — both bundled PNGs have matching native UI paths and a dedicated editor importer
+- ✅ **Unique reflected fields** — no duplicate UPROPERTY names in NeomonNXTTypes
+- ✅ **Level-five starter construction** — configured starter level, cumulative XP and scaled full vitals use the tested factory rule
+- ✅ **Save-safe original starter migration** — whole-party recovery precedes the one-time original-starter correction; active battles and evolution ABI are guarded
+- ✅ **AI beginner habitat safety** — both initial placement and travel execute the tested safe-ceiling planner using the actual training party
+- ✅ **Persistent AI training rotations** — owned cohorts, fair leader history, safe map reassessment and engaged-battle guards are integrated
+- ✅ **Shared continuous turn timeline** — manual and automatic combat use the same speed clock, stable identities, delayed reserves and saved decision timing
+- ✅ **Manual command acknowledgement** — every manual mode uses current-decision validation and duplicate-command/readiness guards
+- ✅ **Canonical combat metadata in packaged games** — skill JSON is staged as UFS; species types and all equipped or inherited move IDs resolve through the authoritative registry
+- ✅ **Shared stat growth and physical/special damage** — six stats use stage/level/ABI growth plus unscaled permanent training; ATK/DEF and INT/INT share the reference damage formula without a second level multiplier
+- ✅ **Shared affinity and elemental matchups** — Unbound is neutral; the persisted triangle and nine elements feed the same manual and automatic damage rules
+- ✅ **Wild-only escape authority and UI** — only wild encounters show Flee; validation and execution reject trainer/bot/story/Friendly/Season/Ranked escapes and fleeing never requests rewards
+- ✅ **Versioned save-safe combat migration** — old HP/SP ratios and equipped IDs migrate once; saved/live battles defer collection changes and migration publishes only after durable save
+- ✅ **Field music resume gain** — retained field voices resume directly to audible gain through the tested activation helper
+- ✅ **Six-partner field rail** — six retained portrait/vital cards use real party stats and field/farm/battle visibility gates
+- ✅ **Durable NeoLab recovery receipts** — server recovery publishes success only after saving, with bounded actual-party deltas and retry receipts
+- ✅ **Confirmed healing presentation** — retained party cards animate only confirmed receipt deltas and reconcile older snapshots by saved recovery generation
+- ✅ **Local effects and saved mixer** — original one-shot sound effects have owner-local playback, bounded voices, receipt deduplication and independent persisted volume controls
+- ✅ **Shared EXP award curve** — player, AI and Season awards use one overflow-safe cumulative curve
+- ✅ **Saved EXP/level reconciliation** — players defer repair during live/saved battles; player and AI owned partners use the shared correction
+- ✅ **Party and Evolution EXP meters** — both screens expose current-level progress, remaining EXP and the configured level cap
+- ✅ **Retained Party command screen** — live cards preserve portraits and route formation edits through the existing guarded server RPC
+- ✅ **Replicated identity/local nameplate presentation** — player and AI actors attach labels that read replicated names with independent local-viewer visibility
+- ✅ **Nameplate visibility and lifetime** — all-zoom labels retain sprite visibility, habitat isolation, viewport fitting and teardown cleanup; chat focus leaves names visible
+- ✅ **NeoFarm collision payload** — 92-point source shoreline, native 1672x941 packed mask and shipping header agree; 738,796 safe cells
+- ✅ **NeoFarm artwork identity** — collision is tied to the exact original island PNG
+- ✅ **NeoFarm shoreline enforcement** — local prediction, authority correction and resident paths use the same footprint/segment mask
+- ✅ **NeoFarm persistent account home** — separate farm position and exact field return location are saved/restored through the authenticated profile
+- ✅ **NeoFarm owner-only session ordering** — private session is owner-only and presentation updates reject stale transition revisions
+- ✅ **All private-world avatar replication isolation** — tamer, rival and follower relevancy excludes foreign farms and all three private campaigns
+- ✅ **NeoFarm real private residents** — nonreplicated local actors are built solely from the owner profile and owned partner GUIDs
+- ✅ **NeoFarm care transaction** — feeding validates owner/session/residence/items and rolls back stats/inventory if save fails
+- ✅ **NeoFarm nonmodal care and roster** — retained collection/resident management and world care use owned GUID actions without blocking the empty viewport
+- ✅ **NeoFarm field soundtrack** — private field uses its exact named loop and restores it after menu overrides
+- ✅ **NeoFarm cooked island setup** — dedicated editor preparation and fresh full imports save the runtime island sprite and loop
+- ✅ **GhostLine authored campaign** — 31 distinct supplied maps, 141 NPCs, 30 cases and 30 authored battles; generated runtime parity checked
+- ✅ **GhostLine mystery and finale** — 23 historical hacked witnesses, evidence-earned map 27 reveal and three level 99 Firewall Mega partners in the AI Brain finale
+- ✅ **Three independent campaign identities** — stable third wire identity, separate profile progress/checkpoint, dedicated context and reconciliation/settlement routes
+- ✅ **GhostLine owner session and recovery** — entry, saved-battle exclusion, farm/reconnect selection, rollback and original public return address use the shared private-session path
+- ✅ **GhostLine field topology and hidden cast** — 31-map endpoints and completed-finale HQ return share server/UI routing; reveal/completion visibility is checked by interaction and scene presentation
+- ✅ **GhostLine permanent Firewall mastery** — receipt-guarded finale unlocks a distinct permanent reward; matching wild victories award 10 total scan points with no cross-variety stacking
+- ✅ **GhostLine playable journal and battle lifecycle** — journal/quest actions connect to authority; saved decisions and ending text use the shared validated battle path
+- ✅ **GhostLine mandatory presentation assets** — hero and transparent mastery emblem are bundled, decoded and linked through runtime paths plus the editor importer
+- ✅ **Video mandatory presentation artwork** — Generated hero PNG decodes, matches provenance and resolves through native UI, dedicated editor import and cooking
+- ✅ **Video menu navigation and lifetime** — Login and field menus share native controls; keyboard navigation, Back, tab changes, close and destruction route through the video session
+- ✅ **Video device persistence and display recovery** — Local settings stay outside account replication; previews use real-time expiry and persist a complete recovery point before changing output
+- ✅ **Video renderer and cel-shading contract** — Quality and frame pacing reach typed engine settings while custom depth and post-process materials remain enabled
+- ✅ **C++ source regression** — Source literals/comments are terminated and escaped (213 C++ files)
+- ✅ **C++ source regression** — Reflected class metadata uses long object paths for AllowedClasses, DisallowedClasses, MetaClass and MustImplement
+- ✅ **C++ source regression** — Replicated properties and RPC struct parameters contain no unsupported TMap/TSet members
+- ✅ **C++ source regression** — HasActiveBattle is declared once in the public PlayerState interface
+- ✅ **C++ source regression** — No unsupported ApplicationContextMask automation flag
+- ✅ **C++ source regression** — No deprecated UImage SetBrushSize calls
+- ✅ **C++ source regression** — Native WORLD chat uses the UScrollBox scrollbar-thickness setter
+- ✅ **C++ source regression** — Widget member definitions do not declare a shadowing Slot variable
+- ✅ **C++ source regression** — Actor member definitions do not declare a shadowing Role variable
+- ✅ **C++ source regression** — PlayerController definitions across all source files do not hide inherited Player or Pawn members
+- ✅ **C++ source regression** — Social policy constants remain qualified and do not shadow local member/leader records
+- ✅ **C++ source regression** — HUD member definitions do not shadow the Panel palette constant
+- ✅ **C++ source regression** — External callers use the public battle-class accessor instead of protected configuration
+- ✅ **C++ source regression** — Native field/care buttons use UE5.8 constructor-based focus initialization
+- ✅ **C++ source regression** — Runtime sprite coordinates do not call the five editor-only Paper2D APIs reported by Shipping
+
+## Not verified in this source update
+- **Retained Neomon artwork** — Normal, Cyber Paradox and Shiny sprite PNG checks are skipped; their installed artwork is retained
+- **Retained Neomon artwork** — Explicitly retained Firewall PNG bytes; all four-variety identities, availability and metadata remain checked
+- **Retained Firewall artwork** — Explicit --retained-firewall skips only installed PNG/manifest byte inspection; all 370 availability, habitats and inventory metadata still checked
+- **Retained BGM bytes** — BGM references checked against the supplied inventory; BGM bytes and cooked assets require the full install. All14SFXsourcebytes are separately mandatory and verified.
+
+## Scope
+This validator checks the plugin package, data registries, source contracts, uploaded asset coverage, RPC body presence, and important Neomon NXT invariants. It is **not** a substitute for UnrealBuildTool/UHT compilation in an installed Unreal Engine 5.8 toolchain.

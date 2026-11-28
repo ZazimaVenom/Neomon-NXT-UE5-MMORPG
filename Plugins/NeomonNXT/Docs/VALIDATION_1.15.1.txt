@@ -1,0 +1,28 @@
+Neomon NXT 1.15.1 validation
+
+Input: Log(20261009-121101).txt
+Reported diagnostic count: 1
+C4456: NeomonNXTMapCollisionRegistrationTests.cpp line102, local FVector2D
+Texture shadows UTexture2D* Texture declared at line50.
+Fix: rename the inner coordinate to TexturePixel and update its two uses.
+
+PASS: production declarations extracted and compiled under C++17 with
+      -Wall -Wextra -Wshadow -Werror -pedantic; coordinate result preserved.
+PASS: negative control restoring the reported local-name collision fails
+      compilation with a shadow diagnostic.
+PASS: 12 existing compile-surface source checks; zero failures.
+PASS: delivery manifest verifies every ZIP member and the small patch's
+      pre/post hashes. Only the reported editor-test C++ file is changed.
+PASS: complete update retains all 290 PNGs, collision registry and content
+      fingerprint exactly as delivered in1.15.0.
+
+Commands:
+python3 Tools/test_map_registration_shadow.py
+python3 Tools/validate_compile_surface.py
+
+Previous1.15.0 map/campaign collision validation remains applicable because
+no artwork, collision grids, map IDs or runtime movement code changed.
+
+Not run here: UE5.8 UHT/compiler/linker, actual editor automation execution,
+asset import, cooking and live play. The submitted log confirms runtime DLL
+link success; its editor build stopped before linking because of C4456.

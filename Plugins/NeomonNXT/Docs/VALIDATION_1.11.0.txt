@@ -1,0 +1,73 @@
+NEOMON NXT 1.11.0 — VALIDATION RECORD
+Release date: 2026-10-08 (Australia/Sydney)
+Baseline: user-confirmed working 1.10.0
+
+LIMITS
+This is a source update. Native C++ and Python checks were executed, but Unreal Engine 5.8 is unavailable in this environment. UnrealBuildTool, UHT, engine linking, editor imports/automation, cooking, live multiplayer, rendered UMG layouts and audible mix/play-feel acceptance were NOT executed. No source check or simulation result below should be described as a successful Unreal build.
+
+COMPLETED CHECKS
+- 30 portable production-core suites passed with C++17, -Wall -Wextra -Werror -pedantic. Includes all prior combat, campaigns, scanning, progression, movement/collision, farm, tamers, and the new healing/audio policies.
+- 264 actual-production-method assertions passed for NeoLab recovery, shop purchase and field capsule transactions, compiled with portable stand-ins at Unreal/service boundaries. Covers save-before-publish, failed saves, authentication/battle gates, duplicate recovery, bounded receipts, whole-collection recovery/current-six-party deltas, exact recovery revision, no-op healing, item limits/currencies/aliases/overflow and 250 HP / 80 SP capsules. Full-stat capsules are not spent.
+- 392 production healing-presentation assertions passed: HP/SP interpolation, confirmed-only effects, zero-SP maxima, receipt/profile arrival order, arbitrarily older snapshots, newer/coalesced damage, per-track recovery generation and real-time expiry while a page is hidden.
+- 6,085 production audio-cue assertions passed: all 21 semantic assignments cover all 14 originals, volume bounds, independent channels/cooldowns, invalid values, receipt deduplication and bounded history.
+- 111 music routing/voice-resume assertions passed, including custom mixer gains. Original BGM contexts remain intact.
+- 79,944 existing actual combat-adapter assertions passed after integration. The actual live battle damage adapter also passed physical/INT, Guard, CAM, matchup and mode-parity checks.
+- 9 C++ source regression checks passed across 172 C++ files.11 source-parser fixtures passed; 2 unity fixtures passed with 1 optional untouched-baseline comparison skipped; 3 sprite initialization compile probes passed. These are not full engine compilation.
+- 34 artwork/import/cook-registration checks passed: eight distinct valid PNGs, a wide NeoLab hero, seven square icons with actual transparent background/opaque foreground, canonical shared import/runtime paths and full item/currency coverage.
+- 48 original SFX provenance/import checks passed: all 14 supplied Ogg Vorbis files, original bytes/hash/size and stable imported identities. Combined audio size 129,945 bytes. All files decoded successfully; signal metrics are in SFX_SIGNAL_MEASUREMENTS.json. Listening was unsupported, so final audible mix approval remains unverified.
+-The local package/data/source-contract validator passed 181 checks, zero warnings/errors. The independently extracted cumulative ZIP is checked with the same validator; it passed 180 checks with zero warnings/errors and 12 retained-original-asset skips, as recorded in Docs/VALIDATION.md.
+-ZIP verification checks CRC, every payload file SHA256/size, duplicate paths, complete source coverage, exact release descriptor, eight new PNGs, 14 original SFX, 145 collision masks, 2,048 tamer frames and 64 sheets.
+
+UNCHANGED COMBAT BALANCE
+The existing 18,130-battle balance report is retained from 1.10.0. Its audited combat/timeline/catalog hashes still match the current files; this update does not change combat math or species profiles. Current regression tests cover the new integration without claiming the whole balance simulation was freshly rerun.
+
+INDEPENDENT REVIEW
+Reviewed recovery persistence/order, field-party visibility and click access, private-map preservation, NeoLab animation lifecycle, zero-SP behavior and imported-asset identities. Review caught and corrected a LocalPlayer-vs-GameInstance audio lookup, UE5.8 focus initialization, widget member shadowing and hidden-page animation replay. No remaining blocking issue was identified in the reviewed source paths. This does not replace running the game in Unreal.
+
+REPRODUCE FROM THE PLUGIN DIRECTORY
+bash Tools/run_core_tests.sh
+python3 Tools/test_neocare_healing_adapter.py
+python3 Tools/test_combat_adapter.py
+python3 Tools/test_battle_damage_adapter.py
+python3 Tools/validate_compile_surface.py
+python3 Tools/test_compile_surface.py
+python3 Tools/test_unity_compile.py
+python3 Tools/test_sprite_init_compile.py
+python3 Tools/validate_neocare_assets.py
+python3 Tools/validate_sfx_sources.py
+python3 Tools/validate_plugin.py --source-update --retained-firewall
+
+ENGINE ACCEPTANCE
+Follow Docs/UPGRADE_1.11.0.md. Build matching host/clients, run both new Tools import actions, inspect all six field cards at supported resolutions, test public/private-map NeoLab entry/return and NeoFarm exclusion, confirm healing effects and failure/retry behavior, check all shop/currency images, test SFX/mixer controls in UI and battles, then cook/package and test two clients. Preserve installed assets and saves.
+
+ACTUAL CORE OUTPUT
+6085 audio cue policy checks passed
+Audio routing core: 111 checks passed
+Battle policy: 411 checks passed
+PASS: 45 battle-presentation checks; complete traces, terminal strikes, SP/HP replay, reserves and bounded draws.
+Campaign battle policy: 133 checks passed
+campaign core: 419 checks passed
+PASS Chronicles ordered routes, all17 unique crest+guardian gate, explicit quest turn-in, isolated exact10 mastery rules
+Exact image collision: 15947 checks passed
+PASS: 818 production combat balance, matchup, migration, ABI, training and AI checks.
+Combat migration traversal: 16 checks passed
+Evolution core: 74 checks passed.
+Farm collision core: 32733 checks passed
+farm session core: 12330 checks passed
+Field movement regression core: 27 checks passed
+PASS: 916 checks; combat, reserves/SP, activity rollover, XP, ranked energy/calendar/grades/Elo.
+PASS GhostLine core: 1362 checks; 31 maps, 30 reports/battles, earned reveal, clean recorder, save recovery, one-time mastery
+Healing presentation core: 392 checks passed.
+PASS: 17 initiative checks; synthetic two-hit mirrors, stable ties, CTB extra turns, replay/arrival independence, reserves and command fencing.
+Nameplate core: 333 checks passed
+Progression core: 632 checks passed.
+Recovery core: 49 checks passed.
+PASS Relay championship, defeat/reclaim, legacy backfill, Shiny mastery reassignment, saturation and real-party XP milestone invariants
+relay session core: 18622 checks passed
+Rival habitat core: 25 checks passed.
+Scan/NeoDex core: 1561 checks passed
+Season core: 120 checks passed.
+Starter core: 29 checks passed.
+Tamer catalogue core: 2275 checks passed
+Continuous speed timeline: 8550 checks passed
+Firewall variety core: 3387 checks passed

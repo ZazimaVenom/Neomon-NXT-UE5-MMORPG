@@ -1,0 +1,68 @@
+NEOMON NXT 1.10.0 — VALIDATION RECORD
+Date: 2026-10-07
+Baseline: user-confirmed working 1.9.1
+Reference revision: 524096597522f6c3382166cbfc29b17298124adc
+
+SCOPE
+This is a source update. The environment has a native C++ compiler but no installed Unreal Engine 5.8 toolchain. UnrealBuildTool, UHT, engine linking, cooking, packaged multiplayer, editor automation, UMG rendering and subjective play-feel acceptance were NOT executed. The checks below must not be described as an Unreal compilation or proof of perfect production behavior.
+
+COMPLETED
+- All 28 portable production-core suites passed with C++17 and -Wall -Wextra -Werror -pedantic, including existing campaigns, scanning, progression, reserves, saved sessions, collision, tamers and Custom Depth-related source coverage in the package validator.
+- Actual production AutoBattle.cpp and extracted production data structs compiled against portable Unreal stand-ins: 79,944 assertions passed across all 370 species. Coverage includes canonical moves, per-species stats, level/stage/ABI/training, versioned HP/SP migration, exact half-rounding, repeated migration, defeated partners and ranked healing sentinels. This is deliberately separate from a real Unreal build.
+- Extracted production live battle damage methods compiled and passed physical/INT, affinity/element, Guard, CAM, PvE, auto/live parity and mode assertions.
+- Balance audit compiled the actual combat/timeline headers and consumed the shipped catalogs: 370 species, 2,590 level snapshots, 18,130 simulated battles, 684,500 cross-species level-gap pairs and 2,441,690 assertions passed. No simulated battle ended in a draw or action-limit finish. Audited source/catalog SHA256 hashes match the packaged production files.
+- Canonical content validation passed all 23 checks: 370 distinct stat profiles, all 29 skills, role/affinity/element coverage, preserved species/art/variety identities and 505 evolution routes. This is also integrated into package validation.
+- C++ source regression validator: 9 checks passed across 162 C++ files. Parser regression tests: 11 passed. Unity regression checks: 2 passed; 1 optional untouched-baseline comparison skipped. Sprite initialization compile probes: 3 passed.
+- Extracted ZIP package/data/source-contract validator: 174 checks passed, zero errors and zero warnings; 12 retained-asset checks skipped. The complete local source baseline passed 175 checks with 11 skips. Retained original asset bytes are intentionally unavailable in the cumulative ZIP and reported as skipped in Docs/VALIDATION.md; supplied collision masks, tamer assets and canonical combat catalogs remain mandatory.
+- Release ZIP checks verify CRC, each shipped file's SHA256 and size, unique paths, complete source coverage, 145 native collision masks, 2,048 tamer frames, 64 reference sheets, the new runtime combat catalog and release descriptor.
+
+MEASURED PACING
+Neutral mirror basic attacks: median 10 hits at level 1, 13 at level 50 and above.
+Neutral mirror skills: median 6 hits at level 1, 9 at level 50 and above.
+No equal-profile neutral skill produced a full-health one- or two-hit knockout in the catalog audit. Deliberate affinity/element advantages shorten fights.
+The strongest untrained level-5 attack against any level-50 species removes at most 12.48% of maximum HP, even with a 3x matchup and maximum variance; the same-stage maximum is 0.64%.
+Earned training and evolution stage remain meaningful. Fully trained low-level Megas can threaten untrained higher-level Fresh partners. The report retains this cross-stage edge case; it does not impose artificial level immunity.
+
+ENGINE ACCEPTANCE STILL REQUIRED
+Follow Docs/UPGRADE_1.10.0.md. Build Development Editor / Win64 in UE5.8, run the included engine automation, exercise wild-only withdrawal and checkpoint recovery, check two matching clients and cook/package both combat catalogs. The new UI uses native widgets and existing artwork; visual quality and readability need an actual editor/client inspection.
+
+REPRODUCE FROM THE PLUGIN DIRECTORY
+bash Tools/run_core_tests.sh
+python3 Tools/test_combat_adapter.py
+python3 Tools/test_battle_damage_adapter.py
+python3 Tools/validate_combat_balance.py
+python3 Tools/validate_compile_surface.py
+python3 Tools/test_compile_surface.py
+python3 Tools/test_unity_compile.py
+python3 Tools/test_sprite_init_compile.py
+python3 Tools/validate_plugin.py --source-update --retained-firewall
+
+CORE SUITE OUTPUT
+Audio routing core: 109 checks passed
+Battle policy: 411 checks passed
+PASS: 45 battle-presentation checks; complete traces, terminal strikes, SP/HP replay, reserves and bounded draws.
+Campaign battle policy: 133 checks passed
+campaign core: 419 checks passed
+PASS Chronicles ordered routes, all17 unique crest+guardian gate, explicit quest turn-in, isolated exact10 mastery rules
+Exact image collision: 15947 checks passed
+PASS: 818 production combat balance, matchup, migration, ABI, training and AI checks.
+Combat migration traversal: 16 checks passed
+Evolution core: 74 checks passed.
+Farm collision core: 32733 checks passed
+farm session core: 12330 checks passed
+Field movement regression core: 27 checks passed
+PASS: 916 checks; combat, reserves/SP, activity rollover, XP, ranked energy/calendar/grades/Elo.
+PASS GhostLine core: 1362 checks; 31 maps, 30 reports/battles, earned reveal, clean recorder, save recovery, one-time mastery
+PASS: 17 initiative checks; synthetic two-hit mirrors, stable ties, CTB extra turns, replay/arrival independence, reserves and command fencing.
+Nameplate core: 333 checks passed
+Progression core: 632 checks passed.
+Recovery core: 49 checks passed.
+PASS Relay championship, defeat/reclaim, legacy backfill, Shiny mastery reassignment, saturation and real-party XP milestone invariants
+relay session core: 18622 checks passed
+Rival habitat core: 25 checks passed.
+Scan/NeoDex core: 1561 checks passed
+Season core: 120 checks passed.
+Starter core: 29 checks passed.
+Tamer catalogue core: 2275 checks passed
+Continuous speed timeline: 8550 checks passed
+Firewall variety core: 3387 checks passed

@@ -1,0 +1,59 @@
+NEOMON NXT 1.13.9 - PRIVATE CAMPAIGN STREAMING CORRECTION
+
+CONFIRMED FROM THE SUPPLIED SCREENSHOTS
+Paradox Chronicles habitat113 and GhostLine habitat011 fail on the joining
+client with MAP_ZONE_MISSING. The game's campaign UI is already running.
+This is a runtime missing-public-zone check, not a new compiler failure.
+
+SOURCE FINDING
+All private geometry paths required a placed public ANeomonNXTMapZone actor.
+BuildStarterLevels creates PublicWorld with NewLevel(PublicWorldPath,true).
+The UE5.8 API identifies true as bIsPartitionedWorld. Private origins begin
+at1,000,000 units per axis, far from public source zones; client streaming can
+unload those public actors. The exact missing actor is confirmed by the error;
+the user's runtime streaming configuration was not inspected directly.
+
+IMPLEMENTED
+- All six private-map methods now use canonical sprite + registry + settings.
+- No private method requires FindMapZone or calls public IsWorld collision APIs.
+- MakeMapSpriteTransform is shared with actual local renderer ShowMap.
+- Full-image/dimensions/grid/radius/safe-spawn validation stays active.
+- Exact swept collision, 2,000-unit step limit, 24-unit route lattice and
+  400-unit placement separation preserved. Non-finite coordinates rejected.
+- No map regeneration, asset import, INI change, collision bypass, replicated
+  public campaign cast or campaign-progress migration.
+- Existing public travel/collision logic remains unchanged.
+
+CHECKS EXECUTED
+Tools/test_private_campaign_geometry.py: 2 tests passed. Extracts and compiles
+actual production helper, six private subsystem methods and renderer ShowMap
+with actual sprite-coordinate and collision headers, with editor APIs disabled.
+Unreal containers/assets/transforms are portable test doubles, not the engine.
+Coverage:
+- Entry/spawn/placement/movement with all public map actors unavailable.
+- Public actor present -> unloaded after entry; cached placement and fresh BFS.
+- Actual ShowMap transform agrees with private collision and authored-image
+  oracle across12 pivot/pixels-per-unit combinations and3 private origins.
+- Thin-wall sweep rejection and BFS confinement to connected walkable area.
+- Missing sprite/registry, invalid baked geometry, cropped texture, wrong source
+  size, truncated mask, negative/NaN radius, zero/NaN width, blocked/NaN spawn,
+  invalid movement/placement/avoidance coordinates and overlong movement fail.
+- Negative control reintroduces public-zone dependency and correctly fails.
+
+Retained regressions rerun successfully:
+- 3 campaign readiness/diagnostic tests.
+- 2 transactional placement-cache tests.
+- 11 compile-surface source checks across186 C++ files (not UBT compilation).
+- Authored collision/route gate across all67 campaign maps:
+  Relay18 maps,54 physical NPC anchors+6 aliases,34 active portals, min399.44uu.
+  Chronicles18 maps,92 NPC anchors,34 active portals, min397.27uu.
+  GhostLine31 maps,141 NPC anchors,60 active portals, min399.44uu.
+  Radius34; all three deterministic offline route fingerprints unchanged.
+
+Archive gates: CRC, unique paths, exact file set and every payload SHA256.
+An independent source review found no obvious C++/UE API or collision blocker.
+
+NOT VERIFIED IN THIS ENVIRONMENT
+Actual UE5.8 UBT/UHT compilation/link, imported/cooked user assets, engine
+transform execution, Windows launch and multiplayer play. Portable tests do
+not replace engine validation. Rebuild and distribute matching host/clients.

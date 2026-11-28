@@ -1,0 +1,84 @@
+NEOMON NXT 1.13.0-CONSOLE — VALIDATION
+Date: 2026-10-07
+Baseline: working cumulative 1.12.0-video source update
+
+ENGINE BOUNDARY
+No Unreal Engine/UHT/UnrealBuildTool installation or complete target project is
+available here. UE5.8 Editor/Win64 compilation, packaged cook, listen-server
+multiplayer behavior and engine-rendered UI visual QA have NOT been run.
+Portable/source tests below are not an Unreal build certification.
+
+EXECUTED CHECKS
+- Actual shared native console core compiled as C++17 with -Wall -Wextra -Werror
+  -pedantic and UBSan: 557 checks passed. Includes all 512 combinations of the
+  nine host authorization gates; quoted parsing, controls/length/argument limits,
+  integer overflow, economy caps, restriction expiry, save-before-publication
+  behavior and confirmation validity. This is the policy used by the backend.
+- Nameplate core compiled with the same strict flags and UBSan: 337 checks passed,
+  including title-aware viewport geometry.
+- Actual NeoLab, shop and capsule methods compiled against portable service doubles:
+  275 transaction, authority, moderation/logout, receipt, persistence, economy and
+  replay checks passed. Save failures do not emit saved-healing events.
+- Actual battle damage adapter test passed.
+- C++ compile-surface source scanner: 10 checks passed over 186 C++ files.
+  Its own 24 regression fixtures passed. Checks include UHT class-path metadata,
+  reflected maps/sets, literal termination, RPC structure and known API hazards.
+- Focused console integration source checks: 48 passed, zero failures. This separately inspects the
+  local-only command call graph, private host arming, every read/execute gate,
+  save ordering, log revocation, chat separation, RPC moderation, battle event
+  fences, title publication, enum/member usage and world-subsystem lifetimes.
+- Cumulative plugin/data/asset validator: 186 passed, zero errors/warnings and
+  11 retained-art skips in the working source tree.
+  Extracted release: 185 checks passed, zero errors/warnings and 12 retained-byte
+  skips; all 48 console integration checks also passed from extracted files.
+- All 53 reference command spellings were mapped to the 54 native guide entries
+  and accepted aliases, using the pinned repository commit in the command guide.
+
+REVIEW FIXES INCLUDED
+- Removed incorrect enum spelling and GameInstance lookup of a World subsystem.
+- Added explicit include dependencies for new native modules.
+- Queued gameplay mutations are blocked once final logout/restart saving starts.
+- Host restart preserves only previously verified server-local host provenance;
+  a remote client cannot select an account ID to restore without credentials.
+- Host shutdown/restart inspects every save result, preserves durable checkpoints,
+  and refuses unsafe uncheckpointed live battles before disconnecting anyone.
+- Disconnecting player profiles cannot be mistaken for offline accounts and
+  overwritten by an admin edit during final logout.
+- First admin grants and explicit level changes carry the starter-migration marker.
+- Password entry uses separate masked fields and a guarded sensitive-operation API.
+- Corrupt account/moderation saves are not silently replaced with empty databases.
+- Real command output is scrollable/selectable, and host UI is purged on revocation.
+
+PACKAGE CHECKS
+The release packager verifies ZIP CRCs, every included file size and SHA-256,
+unique paths, complete native-source coverage and required current/prior docs.
+It verifies the retained Header Tool fix, 14 original SFX sources, eight NeoCare
+images, the Video hero, 145 collision masks, 2,048 tamer frames and 64 sheets.
+Original large creature/map/BGM artwork remains installed from the baseline.
+Source payload validation explicitly reports those retained-byte checks as skips.
+
+REQUIRED UNREAL ACCEPTANCE TESTS
+1. Rebuild Development Editor/Win64, launch a packaged listen host and two clients.
+   Only the verified Host & Play owner should see or use WORLD SERVER CONSOLE.
+2. Exercise travel, quests, inventory, healing, private maps and several battle
+   kinds; inspect event sequence/severity, filters, scrollback and pause/follow.
+3. Test grant/edit/remove commands on disposable online/offline accounts, quoted
+   names, ambiguous partner names, invalid IDs, overflow and battle-locked edits.
+   Reconnect/restart to verify saved inventory, stats, title and moderation state.
+4. Test passwords in the masked dialog, rejection of inline password arguments,
+   stale/expired/changed-target confirmations and save failures in a test profile.
+5. Test mute, ban, timed detention/expiry and reconnect; verify retained private
+   locations and server-side rejection of gameplay while detained.
+6. Test client and host Logout, delayed acknowledgement, blocked live battles,
+   campaign/Season resume, countdown cancel, shutdown and world restart/rejoin.
+7. Test keyboard/mouse/gamepad, narrow displays and common resolutions. Console
+   text entry must not trigger field menu or NeoLab shortcuts. Verify Exit Game
+   in a packaged desktop build; PIE/platform quit behavior is engine controlled.
+
+DOCUMENTED ADAPTATIONS
+Jail is suspension at the retained location, not a new jail map; active battles
+must end before detention. Restart reloads the listen world and clients rejoin,
+not the application process. Account deletion can report partial file-deletion
+failure after login removal. Activity is a bounded session event feed, not raw
+packets or a permanent audit archive. See SERVER_COMMAND_REFERENCE.md and
+SERVER_ACTIVITY.md for exact behavior and scope.

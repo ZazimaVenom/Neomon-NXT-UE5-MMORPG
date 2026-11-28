@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/mnt/data/work/NeomonNXT/Tools/test_combat_adapter.py", line 230, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/work/NeomonNXT/Tools/test_combat_adapter.py", line 224, in main
+    (d/'fixture.cpp').write_text(fixtures())
+                                 ~~~~~~~~^^
+  File "/mnt/data/work/NeomonNXT/Tools/test_combat_adapter.py", line 191, in fixtures
+    species = json.loads((ROOT / 'Resources/NeomonSpecies.json').read_text())['species']
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/work/NeomonNXT/Resources/NeomonSpecies.json'

@@ -1,0 +1,67 @@
+Neomon NXT 1.14.0 — validation record
+Baseline: NeomonNXT-v1.13.9-UE5.8, all 25 RAR volumes.
+Date: 2026-10-09.
+
+ARCHIVE
+All 25 volumes present; total compressed size 3,619,738,677 bytes.
+Reference unrar 7 reader: whole multipart archive test exit 0; full extraction exit 0.
+An initial libarchive reader failed on a raw-art block. The reference RAR reader
+verified and extracted the full archive successfully; reference extraction was used.
+Original uploaded volumes were not modified.
+
+IMPLEMENTATION CHECKS
+- Tools/run_core_tests.sh: all 34 portable production-core suites passed,
+  built using g++ C++17 with -Wall -Wextra -Werror -pedantic.
+  Relevant suites: WORLD chat 1,050 checks; nameplates 533 checks;
+  rival training 1,140 checks; existing habitat safety 25 checks.
+- Tools/test_world_chat_integration.py: 3 tests passed; 74 runtime checks.
+  Compiles actual production GameMode chat methods, controller send/receive and
+  deauthentication methods, plus the unchanged post-save close/restart tails.
+  Covers cross-habitat/private-space authenticated delivery without pawns,
+  failed/duplicate admission, trusted sender and typed notices, leave deduplication,
+  missing player state on teardown, all closing recipients before close RPCs,
+  mute/cooldown, legacy alias, pre-HUD history, and bounded history.
+  A negative-control variant removing recipient authentication fails as expected.
+  UE containers, transport, clock and HUD are portable test doubles.
+- Tools/test_rival_training_registry.py: 14,144 production planner checks passed
+  against the shipped 145-map registry. A constructed diverse eligible population
+  of 1,000 tamers populated 145/145 habitats, 4–17 per habitat; safety and stable
+  local balance were checked. This is a planning test, not observation of the user's
+  saved population or a live game; incompatible level bands constrain distribution.
+- Tools/validate_compile_surface.py: 11 source checks passed, zero failures.
+- Tools/test_compile_surface.py: 30 regression tests passed.
+- Tools/test_unity_compile.py: 2 portable extraction tests passed; 1 optional
+  historical constant comparison skipped because no --baseline-root was supplied.
+- Tools/validate_server_console_integration.py: 48 source checks passed.
+- Tools/test_server_console_enum_extraction.py: 3 regression tests passed.
+- Tools/validate_plugin.py: 199 full-install checks passed, zero warnings/errors,
+  zero skipped asset checks. See Docs/VALIDATION.md.
+
+RETAINED BASELINE GEOMETRY
+The existing validator had three stale geometry assertions predating the baseline's
+cooked sprite and private geometry fixes. Updated only those assertions to inspect
+current production contracts. The relevant C++ geometry remained byte-identical to
+1.13.9. Existing coordinate tests passed 2/2 (36 cases); private geometry passed
+2/2 (12 cases); collision core passed 15,947 checks.
+The console validator also misread a forward enum declaration and overwrote the real
+ENeomonAudioCue definition. Fixed parsing and added exact-case regression coverage;
+no console gameplay code changed.
+
+REVIEW
+Independent source review covered admission/departure ordering, input focus,
+nameplate privacy and projection, UE compile risks, AI stat synchronization,
+rotation fairness, persisted migration, habitat safety and active battle protection.
+The archive manifest accompanying the update records SHA-256 for every payload file.
+
+NOT RUN
+Unreal Engine 5.8 UHT/UnrealBuildTool compilation, native reflection/linking, Editor
+or packaged launch, actual Slate/UMG rendering, viewport/DPI visual acceptance,
+engine replication/packet loss, real save backend behavior, host load profiling,
+or live multiplayer. There is no Unreal Engine installation in this environment.
+Portable harnesses and static checks do not establish those results.
+
+REQUIRED ENGINE ACCEPTANCE
+Rebuild matching host/client packages and run Docs/UPGRADE_1.14.0.md's checklist.
+Back up the full Saved folder before schema-3 migration; rollback requires restoring
+that backup with the old plugin/build. AI budget is a soft between-actions limit:
+a complete atomic action or checkpoint can exceed the configured batch duration.

@@ -1,0 +1,23 @@
+NEOMON NXT 1.8.2 — COMPILE CORRECTION VALIDATION
+
+Reported build: Log(9).txt, UE5.8, Development Editor / Win64.
+
+DIAGNOSIS
+The log contains exactly two C2679 errors, both in NeomonNXTMapCollisionRegistrationTests.cpp. FSpriteAssetInitParameters.Offset and .Dimension are FIntPoint, but the new automation test assigned FVector2D::ZeroVector and Reference->GetSourceSize() directly. Compiler diagnostics explicitly identify the destination as UE::Math::TIntPoint<int32>.
+
+CORRECTION
+Use FIntPoint::ZeroValue for the origin and an explicitly constructed FIntPoint with rounded source-width/source-height components. The registration test remains enabled, including all scale, custom pivot and texture-to-world checks. The production importer already uses FIntPoint values and needed no correction.
+
+EXECUTED CHECKS
+- Independent audit: exactly two compiler diagnostics in the supplied log; both addressed. Only two sprite-initialization sites exist, and the production site is already correctly typed.
+- Focused compiler regression: 3 passing tests. The real corrected source assignments compile and execute in a minimal C++17 integer-pixel contract fixture. All five native canvas dimension pairs and zero offsets are preserved. Each original erroneous assignment is independently rejected by the compiler as a negative control.
+- Source regression: 9 checks across 139 C++ files; 11 source-check fixtures pass.
+- Baseline comparison: every 1.8.1 runtime source, resource and configuration file is byte-identical. The only changed C++ source is the reported editor automation test.
+- Cumulative ZIP: all 145 collision masks, registries, 64 tamer styles and prior update source retained. CRC, manifest hashes and complete source coverage verified during packaging.
+- Standalone package validation: see Docs/VALIDATION.md for the final extracted-update check results and retained-art exclusions.
+
+BUILD EVIDENCE AND LIMITS
+The supplied Unreal log shows UHT completed, the runtime DLL linked and the production map importer compiled; the editor module could not finish because of these two test-source errors. The corrected full UE5.8 build has not been executed here because Unreal Engine is unavailable. The compiler fixture tests the reported type boundary, not Unreal headers or the complete engine build. No new gameplay changes were made, so the unchanged 1.8.1 native collision/route test evidence remains applicable.
+
+INSTALL
+Follow Docs/UPGRADE_1.8.2.md: merge over the existing plugin, rebuild Development Editor / Win64, then complete the 145-map repair if it has not yet run. Preserve Content, original RawAssets, custom configuration and Saved. No save reset is needed.

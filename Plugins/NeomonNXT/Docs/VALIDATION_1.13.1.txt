@@ -1,0 +1,39 @@
+NEOMON NXT 1.13.1-CONSOLEFIX — VALIDATION
+Date: 2026-10-08 Australia/Sydney
+Baseline: cumulative 1.13.0-console release
+
+REPORTED FAILURE
+Log(20261007-174935).txt
+SHA256: 0c7b948869a354bb7df238507be5fe29b2f7fbccf45497666f75941ecdcecedc
+Seven C4458 errors, all in NeomonNXTPlayerControllerSession.cpp:
+lines 140, 150, 171, 207, 211, 221 and 236.
+Each declares a local Player that hides APlayerController::Player.
+No other C++ compiler error diagnostics were found in the supplied log.
+
+FIX
+Rename only the seven controller-member local declarations and associated uses
+to SessionController. Leave the valid namespace-helper variable unchanged.
+No suppression of MSVC diagnostics, engine member changes or session logic changes.
+
+EXECUTED CHECKS
+- New scanner reproduces all seven exact line numbers in the actual previous
+  release ZIP source; the corrected file produces zero shadowing diagnostics.
+- Reversing SessionController to Player reproduces the original file exactly.
+- All other production source files are byte-identical to delivered 1.13.0.
+- Scanner regression fixtures: 30 passed, including range loops, parameters,
+  namespace exclusions, normal member access and masked comments/strings.
+- Compile-surface source scan: 10 checks passed across 186 C++ files.
+- Console integration source checks: 48 passed, zero failures.
+- Release packaging checks verify archive CRC, every payload size/SHA256, source
+  coverage and retained feature assets. The source-update validator runs against
+  extracted release files; original installed asset bytes are explicit skips.
+
+ENGINE LIMITATION
+No Unreal Engine/UHT/UnrealBuildTool installation is available in this workspace.
+A full UE5.8 compile/link/cook or multiplayer test was not rerun here. These are
+source regression and package integrity checks, not a claimed engine build.
+
+INSTALL
+Close Editor/game, merge supplied plugin files, preserve Content/configuration/
+original RawAssets/Saved, and rebuild Development Editor / Win64 with UE5.8.
+No new asset import, map rebuild or save reset is required.

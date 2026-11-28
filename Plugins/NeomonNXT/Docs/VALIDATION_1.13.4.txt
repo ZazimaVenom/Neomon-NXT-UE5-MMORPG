@@ -1,0 +1,20 @@
+1.13.4 Windows PowerShell file-replacement correction
+
+Evidence: screenshot image(20261007-212009).png shows File.Replace argument
+path failure after the project descriptor backup was written.
+
+Change: one production File.Replace call now receives a real unique sibling
+backup path instead of bare $null. No C++/target templates/compiler arguments
+changed from 1.13.3. Exact generated-source recovery behavior is preserved.
+
+Review: independent code review and primary Microsoft API/conversion docs.
+Updated fixture suite: 20 cases, including both exact-original backups and
+resuming after all generated files exist with a retained failed-attempt backup.
+
+NOT EXECUTED: PowerShell fixtures, Windows build tools, UE5.8 compile/cook,
+packaged game launch. Those runtimes are not installed here. Earlier portable
+C++ tests were not rerun: their source is unchanged by this correction.
+
+Both delivered ZIP archives require CRC, unique-entry and every-file SHA-256
+manifest validation to succeed before publication. This addresses the shown
+script error, not proof that the packaged runtime launch issue is resolved.

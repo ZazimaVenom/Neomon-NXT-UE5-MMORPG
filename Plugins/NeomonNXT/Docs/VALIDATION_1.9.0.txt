@@ -1,0 +1,70 @@
+NEOMON NXT 1.9.0 — VALIDATION SCOPE
+2026-10-07 | cumulative source update over the working 1.8.2 baseline
+
+EXECUTED
+- All 24 native core executables compiled with g++ -std=c++17 -Wall -Wextra -Werror -pedantic and passed. Includes the 1,362 GhostLine progression checks, 419 independent-campaign checks, 133 finale roster/active-slot policy checks and 18,622 session checks.
+- Actual GhostLine.cpp adapter compiled with minimal portable Unreal type stand-ins: 746 assertions covering all 30 cases, losses/retries, receipts, state transfer, reveal/visibility, ending and pending preservation. This is not an Unreal build or FJsonObjectConverter engine execution.
+- GhostLine authoring/generated JSON/runtime C++ content parity passed: 31 distinct existing maps, 141 NPC placements, 30 cases, 30 authored battles, 23 historic hacking incidents, report-earned reveal, three level-99 Firewall Mega finale partners.
+- Shared exact swept-disk traversal passed all 31 GhostLine maps: 141 NPC/service anchors, 62 portal anchors, 701,285 swept-edge checks, 399.44 minimum spacing against 380 required. Source 145 AI Brain included. Report: GHOSTLINE_MAP_TRAVERSAL_VALIDATION.json.
+- Relay and Chronicles traversal regenerated identically to their shipped reports. No collision masks or existing campaign coordinates changed for GhostLine.
+- Nine C++ source regression checks passed over 156 translation/header files; eleven deliberate regression fixtures passed.
+- Paper2D sprite-init compile fixtures: 3 passed, including rejection of the old FVector2D-to-FIntPoint mismatch.
+- Season unity declaration compile fixtures: 2 passed; 1 optional untouched-baseline comparison skipped.
+- Generated presentation PNGs inspected: 1536x1024 RGB hero; 1254x1254 RGBA emblem containing both fully transparent and opaque pixels. Copies are byte-identical to generation output; prompts and hashes are included in ASSET_PROVENANCE.json.
+- Independent story/UI review checked all 30 cases, targeted Marek pronouns, Neomon species replacements, future-file redaction and report-gated revelation. Actual extracted proof-count helper compiled and passed 35 assertions; final proof 30 is shown before the final victory.
+
+PACKAGE VALIDATION
+The extracted final payload passed 145 source-update checks, 0 warnings and 0 errors; 12 retained original-asset byte checks were explicitly skipped. The full result is recorded in Docs/VALIDATION.md. Retained original artwork is intentionally excluded from the update; skipped checks are listed there. All supplied collision masks, new artwork and all source/data contracts remain mandatory. ZIP CRC, every manifest SHA-256, complete source coverage and retained-asset exclusions are verified by the release packager.
+
+NOT EXECUTED HERE
+Unreal Engine 5.8, UHT/UBT, editor imports, cooking, engine automation, GPU buffer inspection, visual UI execution and live multiplayer are unavailable in this environment. No claim of an Unreal compile, rendered acceptance or 100% production certification is made. Run the engine acceptance checks in UPGRADE_1.9.0.md on the real project.
+
+INCLUDED ENGINE AUTOMATION (UNRUN)
+- NeomonNXT.GhostLine.Persistence.ContextIdentityIndependentMasteryAndCheckpointIsolation
+- NeomonNXT.GhostLine.Progression.AllThirtyCasesReceiptsRevealAndEnding
+- NeomonNXT.Editor.GhostLine.ArtworkImport
+- NeomonNXT.Editor.Rendering.CustomDepthWorldCoverage
+- NeomonNXT.Editor.Rendering.AssignedTranslucentDepthMaterials
+These supplement the existing plugin automation. They exercise true UObject/JSON persistence, imported pixels/settings and actual world/material component behavior.
+
+NATIVE CORE OUTPUT
+Audio routing core: 109 checks passed
+PASS: 44 battle-presentation checks; complete traces, terminal strikes, SP/HP replay, reserves and bounded draws.
+Campaign battle policy: 133 checks passed
+campaign core: 419 checks passed
+PASS Chronicles ordered routes, all17 unique crest+guardian gate, explicit quest turn-in, isolated exact10 mastery rules
+Exact image collision: 15947 checks passed
+Evolution core: 74 checks passed.
+Farm collision core: 32733 checks passed
+farm session core: 12330 checks passed
+Field movement regression core: 27 checks passed
+PASS: 915 checks; combat, reserves/SP, activity rollover, XP, ranked energy/calendar/grades/Elo.
+PASS GhostLine core: 1362 checks; 31 maps, 30 reports/battles, earned reveal, clean recorder, save recovery, one-time mastery
+PASS: 16 initiative checks; two-hit mirrors, fair stable ties, SPD dominance, replay/arrival independence, reserves and command fencing.
+Nameplate core: 333 checks passed
+Progression core: 632 checks passed.
+Recovery core: 49 checks passed.
+PASS Relay championship, defeat/reclaim, legacy backfill, Shiny mastery reassignment, saturation and real-party XP milestone invariants
+relay session core: 18622 checks passed
+Rival habitat core: 25 checks passed.
+Scan/NeoDex core: 1561 checks passed
+Season core: 120 checks passed.
+Starter core: 29 checks passed.
+Tamer catalogue core: 2275 checks passed
+Firewall variety core: 3387 checks passed
+
+SOURCE REGRESSION OUTPUT
+C++ source regression checks only; this is not an Unreal compilation.
+PASS: Source literals/comments are terminated and escaped (156 C++ files)
+PASS: Replicated properties and RPC struct parameters contain no unsupported TMap/TSet members
+PASS: HasActiveBattle is declared once in the public PlayerState interface
+PASS: No unsupported ApplicationContextMask automation flag
+PASS: No deprecated UImage SetBrushSize calls
+PASS: Widget member definitions do not declare a shadowing Slot variable
+PASS: Actor member definitions do not declare a shadowing Role variable
+PASS: PlayerController locals do not hide inherited AController::Pawn
+PASS: Farm buttons use UE5.8 constructor-based focus initialization
+9 source checks passed; 0 failures.
+
+ACTUAL ADAPTER PORTABLE OUTPUT
+PASS GhostLine actual adapter: 746 checks (portable UE type stand-ins; not an Unreal build)

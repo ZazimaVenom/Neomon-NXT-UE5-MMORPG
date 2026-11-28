@@ -1,0 +1,37 @@
+Neomon NXT 1.13.2 packaged startup repair — validation record
+
+BASELINE
+NeomonNXT_1.13.1_Console_Compile_Fix, plugin Version 40.
+Output descriptor: Version 41, VersionName 1.13.2-startup.
+No current failing executable or useful runtime crash data was supplied.
+
+CHECKS RUN
+PASS: Tools/test_packaged_startup.py — 3 tests. Compiled the actual changed
+ConfigureDefaults/Configure definitions using g++ with instrumented API fakes:
+11 normal/guard/fallback scenarios, five negative-control scenarios, and four
+actor constructor/BeginPlay wiring checks including the farm override.
+PASS: Tools/validate_compile_surface.py — 10 source checks, 186 C++ files.
+PASS: Tools/test_compile_surface.py — 30 regression fixtures.
+PASS: Independent runtime lifecycle and editor setup API/code review.
+REVIEWED: Windows build script explicitly requests -build -clean, preserves
+UAT failure exit status and requires a new archived executable for success.
+PowerShell and RunUAT execution were not available and were NOT tested.
+PASS: Depth-positioning function unchanged; no gameplay/account/stat/scan data
+or generated Content was modified.
+
+These are portable logic and source checks, NOT Unreal compilation. They do
+not load real cooked packages, shaders, widgets or platform DLLs. They do not
+reproduce the reported silent failure.
+
+NOT RUN
+UnrealHeaderTool, UnrealBuildTool, editor Repair Packaged Startup execution,
+Windows command/PowerShell execution, cooking/staging, packaged startup or
+multiplayer launch. No UE5.8 or
+Windows runtime is installed in this execution environment.
+
+INSTALL/REBUILD
+Merge the plugin update, rebuild Development Editor / Win64, run Tools ->
+Neomon NXT: Repair Packaged Startup, then close the editor and run Tools/Build_Windows.cmd for a clean native game
+build and new Windows output folder. The editor repair saves Build=Always
+and FullRebuild=true for normal packaging as well.
+See UPGRADE_1.13.2.md. Existing packaged executables cannot pick up source edits.

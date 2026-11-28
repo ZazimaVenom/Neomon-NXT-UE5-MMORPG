@@ -1,0 +1,36 @@
+Neomon NXT 1.13.5-shippingfix validation
+
+Observed failure
+Pasted text(3).txt: 37 C++ diagnostics while building NeomonNXTRuntime Win64
+Shipping. Root errors are missing editor-only UPaperSprite APIs in the shared
+coordinate helper, World, FarmScene and RelayScene. C2737/C2660 are cascades.
+
+Executed
+- validate_compile_surface.py: 11 checks across 186 C++ files, zero failures.
+- test_compile_surface.py: 30 tests passed.
+- test_packaged_startup.py: 3 tests passed (portable fake-API startup harness).
+- test_sprite_coordinates.py: 2 tests passed. Compiles the actual production
+  coordinate header using g++ C++17 with -Werror and editor-disabled Shipping
+  definitions, against a minimal API stub with no editor-only sprite methods.
+- 36 numerical geometry fixtures, six sample points each, with custom pivots,
+  PPU 1/2/10, full/tight geometry, atlas frame offsets, farm odd dimensions,
+  resident texture resolution changes and malformed-data checks.
+- Five negative compile controls reject the five originally failing APIs.
+- New source guard detects the old editor-only calls in baseline runtime code.
+
+Reviewed
+- Independent audit accounts for all reported compiler errors and call sites.
+- Epic's current UE5.8 API docs and upstream Paper2D source confirm the baked
+  vertex tuple and runtime-accessible APIs used by the replacement.
+- Both forward and inverse conversions use the same cooked mapping in Editor
+  and Shipping; editor automation retains independent engine-oracle checks.
+
+Not executed
+- Actual UE5.8 C++ compile/link or UHT, editor automation, cook/package, or
+  packaged Windows launch. The portable API stub is not an Unreal SDK.
+
+Distribution
+Focused patch changes code, tests, plugin version and documentation only. It
+contains no project INI files, assets or build-helper script changes.
+Classic ZIP integrity, unique entries and every payload's SHA-256 are checked
+before publication. The cumulative update retains the prior asset scope.

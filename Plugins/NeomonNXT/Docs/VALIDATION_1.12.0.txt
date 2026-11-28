@@ -1,0 +1,63 @@
+NEOMON NXT 1.12.0-video — VALIDATION RECORD
+Date: 2026-10-07 UTC / 2026-10-08 Australia/Sydney
+
+Implemented scope
+Native main-menu and in-world Video screens; local engine settings subsystem;
+11 scalability groups; supported display resolutions/modes; fixed render scale;
+VSync; selectable, unlimited and custom frame caps; AA method; optional effects;
+SDR gamma; supported HDR/dynamic resolution; generated hero and editor importer.
+All runtime display changes are staged. Resolution/mode/HDR previews use a
+15-second monotonic-clock confirmation owned by the game instance. Recovery
+survives hidden/destroyed menus and a temporarily missing viewport. Saved
+rollback data is written before a display preview; monitor/HDR changes are
+sanitized on restoration. The dedicated-server and Editor renderer are guarded.
+
+Executed automated checks
+1. Portable C++ policy executable: 83 checks passed.
+   Compiled with C++17, -Wall -Wextra -Werror -pedantic and UndefinedBehaviorSanitizer.
+   Tests use the policy header consumed by the real subsystem. Coverage includes:
+   finite/clamped inputs, unlimited and high frame limits, HDR curve normalization,
+   preset preservation of display/frame choices, all presets keeping shadows/blur/
+   depth-of-field off, dirty/confirmation classification, exact timeout boundary,
+   repeated Apply/Keep, hidden/stalled UI, requested rollback before expiry,
+   refusal of Keep during requested rollback, cancellation and new-preview reset.
+2. Compile-surface regression fixtures: 24 tests passed, including the previous
+   real UE5.8 AllowedClasses short-path failure and valid/false-positive cases.
+3. Source regression scan: 10 checks passed across 178 C++ source/header files;
+   no detected failures. This checks source contracts, not engine compilation.
+4. Cumulative payload comparison against delivered 1.11.1:
+   all 175 previous Source files remain; all 2,338 existing Resources files are
+   byte-identical. Existing source edits are restricted to menu/lifecycle/keyboard
+   integration and editor art-import entry points. Gameplay balance, campaigns,
+   party data, healing, SFX and prior UHT correction are retained.
+5. Generated VideoHero: PNG decoded and visually inspected; 1672 x 941 RGB;
+   2,275,370 bytes; SHA-256
+   ec028434c782266dc6c7a268d08df4e9ff2daa658b24931bfc92a86e76e0b62c
+   Built-in image generation; unmodified bytes and final prompt in ART_PROVENANCE.json.
+
+Review and package gates
+Independent source review checked UE5.8 API signatures, native widget bindings,
+custom FPS input validation, full-screen resolution enumeration, confirmation
+feedback, gamma/HDR transitions, shadow quality and rollback lifecycle.
+The package validator checks both menu entry points, required close/destruct
+paths, device-local storage with no RPCs, pre-preview recovery persistence,
+typed renderer APIs, frame-policy application, cel-shading preservation and
+actual art/import/cook registration. See Docs/VALIDATION.md for the final result
+from a fresh extraction of the cumulative ZIP: 185 checks passed, 12 retained-
+asset checks skipped, zero warnings and zero errors.
+The atomic packager verifies ZIP CRCs, every manifest size/SHA-256, all Source
+files, descriptor/version, retained UHT correction, Video hero and previous
+8 NeoCare images, 14 original SFX, 145 collision masks, 2,048 tamer frames and
+64 tamer sheets. Installed original map/creature art and BGM remain explicit
+retained-asset skips; they are not incorrectly reported as byte-verified here.
+
+Unrun engine verification
+No Unreal Engine toolchain is installed in this environment. Full UE5.8 UHT/C++
+compilation, live UMG layout/focus checks, actual display switches, graphics
+performance/visual comparisons, Editor import and packaged cooking are unrun.
+Portable/source/package checks do not prove that every engine build will pass.
+In Editor/PIE the UI explains that Apply requires Standalone Game or a packaged
+game, avoiding global mutations of the shared Editor renderer.
+The focused first-run checklist is in UPGRADE_1.12.0.md.
+Earlier gameplay tests are retained in previous release reports and were not
+repeated for this device-local graphics/menu update.

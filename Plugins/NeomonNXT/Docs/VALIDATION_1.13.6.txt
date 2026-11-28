@@ -1,0 +1,53 @@
+NEOMON NXT 1.13.6 — COMMONUI PACKAGING CORRECTION
+
+CONFIRMED EVIDENCE
+- Both supplied NeomonNXT runtime logs are Win64 Development, UE5.8.3.
+- The packaged game mounts its assets, then PluginManager aborts because
+  NeomonNXT -> CommonUI is missing from the packaged plugin discovery set.
+- Source .uplugin and runtime Build.cs already declare CommonUI correctly.
+- Three game widgets inherit UCommonActivatableWidget. CommonUI is required.
+- The source host helper previously enabled only NeomonNXT in the .uproject.
+- Prior archive verification checked executable hashes, not plugin manifests.
+
+CHANGE SCOPE
+- Explicit required project plugin activation with narrow filter repair.
+- Installed engine plugin descriptor/module preflight.
+- Packaged UFS manifest extraction and dependency validation after packaging.
+- No runtime/editor C++ edits, project INI changes, asset replacements or save edits.
+- No fabricated engine descriptors or copying plugin descriptors into a package.
+
+CHECKS PERFORMED
+- Direct inspection of both supplied startup logs and current source.
+- Independent review of host descriptor mutation and packaged-manifest handling.
+- validate_compile_surface.py: 11 source checks passed across 186 C++ files.
+- Six changed/new PowerShell scripts parsed without error nodes using a
+  Tree-sitter PowerShell grammar. This is syntax screening, not PowerShell execution.
+- ZIP CRC, unique archive paths, exact payload set and every-file SHA256 checked
+  by the packaging utility; cumulative archive retains prior distribution assets.
+
+FIXTURES PROVIDED — NOT EXECUTED HERE
+- Tools/Test_NativeBuild.ps1: native setup preservation, backup/recovery,
+  idempotence, required plugin activation/filter repair, engine plugin preflight,
+  native receipt and archived executable checks.
+- Tools/Test_PackagedPlugins.ps1: required and transitive dependency failures,
+  embedded descriptors, optional/disabled references, platform/Game/configuration
+  filters, cycles, duplicate/missing manifests and packed-manifest inspection gate.
+
+PRIMARY REFERENCES
+- Epic UE5.8 FPluginManifest, FPluginManifestEntry and FPluginReferenceDescriptor:
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Projects/FPluginManifest
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Projects/FPluginManifestEntry
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Projects/FPluginReferenceDescriptor
+- Epic UE5.3 source, CopyBuildToStagingDirectory.Automation.cs and
+  PakFileUtilities.cpp (public source mirror): manifest is UFS JSON with Contents
+  entries containing File/Descriptor; non-asset manifest stays in pak with IoStore;
+  filtered UnrealPak extraction supports -Extract/-Filter/-ExtractToMountPoint.
+  Exact extraction behavior was source-reviewed for 5.3, not executed on 5.8.
+
+NOT VERIFIED IN THIS LINUX ENVIRONMENT
+- Windows PowerShell execution, including helper fixture execution.
+- UE5.8 UBT/UHT compilation, native link, actual cook/staging or UnrealPak run.
+- Launching the packaged game, rendering, gameplay or multiplayer.
+
+The update targets the observed CommonUI startup blocker. Manifest validation
+and native build verification are not substitutes for a successful Windows launch.

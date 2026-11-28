@@ -1,0 +1,68 @@
+NEOMON NXT 1.13.7 — JOINING-CLIENT CAMPAIGN READINESS
+
+CONFIRMED SOURCE DEFECTS
+- RefreshRelayPresentation could initialize a scene before the owning PlayerState
+  arrived. RebuildCast then failed, but that temporary dependency gap was reported
+  as missing artwork and latched by bRelayPresentationFailurePending forever.
+- ImportPlayableMapAssets ignored EnsureDynamicContentIsCooked's failure and
+  could report complete even if the default cook settings were not saved.
+- PrepareRelayPlacements mutated the previous NPC/portal cache while constructing
+  the next one; a failed switch could leave partial entries under the old key.
+- Multiple different campaign entry failures shared an inaccurate repair prompt.
+
+RUNTIME EVIDENCE AND LIMITS
+The user reports successful host campaign access and failures on joining clients.
+The identified readiness race is specific to asynchronous client initialization
+and is reproduced by the portable harness. No current runtime log or exact check
+result establishes that this race caused the reported running-package failure.
+No claim is made that the user's repaired maps are missing or corrupted.
+
+CORRECTIONS
+- Wait for PlayerState, populated owner profile, pawn and local player before
+  attempting private campaign presentation. Tick retries without an error latch.
+- Block movement while waiting; clear the wait on ready state or campaign exit.
+- Preserve session revision filtering and owner-private scene construction.
+- Check cook-setting persistence before changing map assets.
+- Check imported sprite data against the runtime mapping contract before success.
+- Check existence/nonzero size of all 145 canonical source sprites and textures
+  before starting the build; no asset import or overwrite from this helper.
+- Pass Generated and available UI content directories explicitly via UAT CookDir.
+- Commit the campaign placement cache only after all placements succeed.
+- Report precise source-map failure codes and log detailed runtime metadata.
+- Report the exact missing tamer/guardian animation path or guardian anchor/frame
+  failure separately from ground artwork and collision errors.
+- Preserve collision validation, campaign progress and existing content/INIs.
+
+CHECKS RUN
+- Portable C++17 client-readiness tests compile the production gate, owner RPC,
+  OnRep handler and input predicate with mock engine objects. All 24 state-arrival
+  orders, delayed recovery, ready host, stale/duplicate sessions, exit cleanup
+  and separation of real content failure passed. A negative control removing
+  the readiness gate fails as expected. Both runtime-policy tests passed; an
+  additional source assertion verifies scene error propagation (3 checks total).
+- 11 compile-surface source checks across 186 C++ files.
+- PowerShell syntax-tree parsing of the three changed scripts.
+- Portable C++17 failure injection against the actual campaign placement function:
+  entrance/exit/first-NPC/later-NPC failures, rollback, retry, successful commit,
+  preflight, champion stage and campaign identity; negative control. Both passed.
+- Authored collision/route validation with the production exact collision core:
+  Relay:18 maps,54 NPC anchors,6 challenger aliases,34 active portals.
+  Chronicles:18 maps,92 NPC anchors,34 active portals.
+  GhostLine:31 maps,141 NPC anchors,60 active portals.
+  All passed at configured collision radius34; minimum spacing397.27 world units.
+- ZIP CRC, duplicate-path checks and every-file SHA256 payload checks.
+
+PRIMARY SOURCE CHECK
+Epic UE5.3 AutomationTool source (public mirror) confirms BuildCookRun reads
+the cookdir option and splits directories on '+', then CookCommand forwards
+those directories to the cook commandlet. Absolute filesystem directories are
+used here; virtual asset paths are not substituted for physical directories.
+
+PROVIDED BUT NOT EXECUTED
+Tools/Test_NativeBuild.ps1 includes saved-map presence/empty/duplicate registry
+fixtures. Windows PowerShell is unavailable in this environment.
+
+NOT VERIFIED HERE
+Actual UE5.8 UBT/UHT compilation, link, editor execution, cooking, cooked asset
+loads, Windows game launch, private campaign playthrough or multiplayer.
+Portable checks do not substitute for those engine/runtime checks.

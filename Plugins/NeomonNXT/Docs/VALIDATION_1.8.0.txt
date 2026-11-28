@@ -1,0 +1,126 @@
+NEOMON NXT 1.8.0 TAMERS — VALIDATION
+
+Validation date: 2026-10-07 UTC
+Baseline: working Neomon NXT 1.7.0 Firewall update.
+Target: Unreal Engine 5.8.
+
+IMPLEMENTATION AND PACKAGE SCOPE
+64 supplied tamer appearances, with the original four saved style IDs preserved.
+The catalogue retains the uploaded non-contiguous IDs: 002–005, 014–039,
+044–069 and 082–089. No absent source IDs are invented.
+
+The update contains all 2,048 supplied 48x96 direction frames and 64 source
+sheets. The dedicated editor importer targets 2,048 textures, 2,048 sprites,
+512 directional flipbooks and 64 animation sets. Each direction has four
+150 ms frames, a 600 ms cycle, and bottom-center registration at (24, 96).
+These are import targets verified in source/content; generated Unreal assets
+have not been created or tested in this environment.
+
+All cumulative source, registries and update UI/NeoFarm artwork are included.
+Existing Firewall source artwork remains in the installed 1.7.0 baseline:
+3,330 files totalling 862,474,007 bytes are not shipped again in this overlay.
+Firewall code, settings, registries, encounter rules and scan rewards remain
+part of the update. Original world, character, audio and generated Content
+assets also remain in the working installation. Merge this update; do not
+replace the complete plugin directory or delete Content/Saved folders.
+
+EXECUTED CHECKS — PASSED
+- Plugin source-update validation with retained Firewall files present:
+  130 checks passed, zero warnings/errors, 10 explicitly reported skips
+  for older original artwork/audio not available in the working copy.
+- Plugin overlay mode (--source-update --retained-firewall): 128 checks
+  passed, zero warnings/errors, 12 explicitly reported retained-asset
+  skips. All new tamer assets remain mandatory. The updated HUD check
+  verifies Escape exit and Tamer Studio ownership of M/Tab shortcuts.
+- Tamer source/content validation: 13,773 checks, zero errors. All 64 IDs,
+  native catalogue names/descriptions, 2,048 RGBA frame headers, 64 sheets,
+  source SHA-256 values, decoded alpha, sheet-cell pixel identity and
+  eight-direction stride coverage passed. Standard non-decoding mode
+  performs 6,541 checks and also requires every new tamer frame and sheet.
+- Portable production-rule tests: all 19 C++ test binaries passed, compiled
+  with the repository's strict warning settings. The new tamer catalogue
+  suite passed 2,275 checks, including real IDs, intentional gaps, stable
+  identity mapping and roster coverage. Existing campaign, Firewall,
+  progression, scan, combat, AI, farm and Season suites also passed.
+- Compile-surface static audit: nine checks across 133 C++ headers/sources;
+  all passed. These check source syntax patterns and known UE regressions,
+  including replicated nested-container and inherited-member shadow risks.
+- Compile-surface validator regressions: 11 fixtures passed.
+- Season unity regression: two checks passed; one optional comparison with
+  the original pre-fix baseline was skipped. Fixed declarations compile in
+  the portable fixture, and the restored historical collisions fail as
+  expected. This is not an Unreal unity build.
+- Relay content: 1,869 checks passed, zero errors; every campaign tamer style
+  resolves to the shared 64-style catalogue and an included thumbnail.
+- Chronicles content: exact runtime/JSON parity for 18 maps and 92 NPCs,
+  17 quest/trial/guardian chains, 17 crests, the final three level-100
+  Cyber Paradox Mega partners, all assigned tamer thumbnails and four
+  campaign artwork files passed validation.
+- Strict Firewall source validation against the retained working assets:
+  all 370 species, all 3,330 files and 862,474,007 source bytes matched their
+  inventory. Existing 2,220 frames and 370 sheets retain correct hashes,
+  dimensions, durations and registration. All 370 species remain reachable
+  in valid public wild pools, including the 39 prior coverage additions.
+- Retained-artwork negative controls: explicitly retained metadata-only
+  overlays pass; strict validation rejects absent Firewall art; retained
+  mode rejects corrupted hash inventories and missing availability flags.
+- Manual source review covered player authentication/atomic cosmetic saves,
+  deterministic bot styles, cosmetic-only Season migration, replication
+  paths, campaign NPC styles, UI selection/pagination/search bounds,
+  missing-art handling and the dedicated import/cook configuration path.
+
+OVERLAY VALIDATION
+Run from the merged update's NeomonNXT directory:
+  python Tools/validate_plugin.py --source-update --retained-firewall
+  python Tools/validate_tamer_content.py --deep-art
+
+The first command explicitly retains old large species/map/audio assets.
+It still requires all newly supplied tamer images and validates Firewall
+availability, habitats, inventory paths, byte counts, hash consistency,
+stages and frame-registration metadata. It prints each skipped byte check.
+The --retained-firewall flag is rejected unless --source-update is present.
+The second command decodes the new supplied tamer art. Neither command
+compiles Unreal code or verifies generated .uasset files.
+
+After merging with the complete original source assets, run:
+  python Tools/validate_plugin.py
+
+That complete-install mode was not run here because the original Normal,
+Paradox, Shiny, map and audio source trees are retained by the user. The
+130-check run above inspected all available Firewall artwork but explicitly
+skipped those older unavailable assets.
+
+NEW UNREAL AUTOMATION TESTS SUPPLIED — NOT EXECUTED HERE
+- NeomonNXT.Tamers.Persistence.AllStylesAndCosmeticOnlyMigration:
+  exercises all 64 JSON selections, legacy player choices, stable Season
+  appearances, idempotent migration and exact preservation of gameplay
+  fields, owned partners and saved battle decisions.
+- NeomonNXT.Tamers.Persistence.AtomicLegacyMigrationAndReconnect:
+  exercises an actual profile file, failed temporary-save publication,
+  successful migration retry, retained currency and character-64 reconnect.
+- NeomonNXT.Editor.Tamers.CompleteRosterImport:
+  runs the dedicated importer, checks each canonical animation set and
+  directional flipbook, all frame texture/sprite identities, source sizes,
+  full-canvas pivot/scale, timing, texture settings, disk saves, preview
+  references and repeat-import identity for the legacy styles.
+Existing Unreal campaign, account, scan, Season, farm and Firewall tests
+remain supplied. None were executed in this editing environment.
+
+ENGINE AND VISUAL LIMITS
+Unreal Engine 5.8 and its toolchain are unavailable in this environment.
+UHT, UnrealBuildTool, engine unity/non-unity compilation, the editor importer,
+asset save/reload, cook and packaged-game startup remain unverified.
+
+The Tamer Studio has not been rendered or operated in Unreal. Layout at
+real viewport/DPI sizes, keyboard/controller focus, live sprite materials,
+Paper2D animation, movement and UI acceptance require in-engine checks.
+Source PNG decoding and sheet-cell validation do not establish runtime
+rendering quality or cooked-asset completeness.
+
+Live multiplayer, dedicated/listen-server behavior, remote style replication,
+late join/reconnect, saved-account migration and campaign/farm isolation
+have not been executed. The source changes and supplied Unreal tests cover
+these paths but do not replace a host/client acceptance run.
+
+Follow UPGRADE_1.8.0.md to rebuild, run Import Full Tamer Roster, execute
+Unreal automation and verify the merged installation before distribution.

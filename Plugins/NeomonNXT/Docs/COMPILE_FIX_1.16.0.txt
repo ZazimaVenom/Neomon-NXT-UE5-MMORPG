@@ -1,0 +1,42 @@
+NEOMON NXT 1.16.0 COMMUNITY — COMPILE FIX 1
+Plugin version: 54 / 1.16.0-community-fix1
+
+ADDRESSED BUILD LOG
+Log(20261009-171649).txt contains 12 C++ compiler diagnostics across 3 files.
+The supplied UE5.8 build completed UnrealHeaderTool, then failed compilation.
+
+- NeomonNXTGameHUDWidget.cpp: 1 C4459. The community page pointer no longer
+  shadows the HUD's Panel color constant. Related page pointers use the same
+  descriptive CommunityPage name.
+- NeomonNXTSocialSubsystem.cpp: 7 C4459 errors. Removed the broad SocialCore
+  namespace import and explicitly qualified policy functions and limits.
+  Clan member/leader records no longer collide with the role constants.
+- NeomonNXTUnrankedComponent.cpp: 4 C2248 errors across two spawn expressions.
+  Player and rival challenges use a public const GetBattleActorClass() query.
+  The configured property remains protected; custom classes and the native
+  fallback retain their behavior.
+
+Compiler warnings remain enabled. No gameplay feature was removed to make
+these corrections. This cumulative package includes the original community
+update's source, tools, configuration and all three new illustrations.
+
+INSTALL AND REBUILD
+1. Close Unreal Editor and stop the game host. Back up the plugin and Saved.
+2. Merge this ZIP's NeomonNXT folder into YourProject/Plugins/NeomonNXT,
+   replacing supplied files. It applies over v1.15.1 or the first v1.16.0 ZIP.
+3. Rebuild Development Editor / Win64 using the installed Unreal Engine 5.8.
+   Use a normal full project build with the editor closed, not Live Coding.
+4. Import the three community illustrations using the Tools menu only if
+   this has not already completed successfully. No map repair is required.
+5. Run Plugins/NeomonNXT/Tools/Build_Windows.cmd to build/package the game.
+   Use matching new packages on host and clients.
+
+No save reset is required. See INSTALL_UPDATE.txt and Docs/UPGRADE_1.16.0.md
+for the full update installation and feature acceptance instructions.
+
+VALIDATION BOUNDARY
+Portable regression checks and targeted source checks run in the editing
+environment. They include compiler negative controls for the reported access
+and shadowing regressions. They do not replace UnrealBuildTool/MSVC, UHT,
+cooking, or multiplayer runtime tests. The corrected full Unreal build still
+requires the installed Windows engine. See VALIDATION_1.16.0.txt for results.

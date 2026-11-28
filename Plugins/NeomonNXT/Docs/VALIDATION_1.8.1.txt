@@ -1,0 +1,70 @@
+NEOMON NXT 1.8.1 COLLISION UPDATE — EXECUTED VALIDATION
+
+Target: the user's working 1.8.0 all-tamers baseline, Unreal Engine 5.8.
+No Unreal Engine toolchain or editor is installed in this environment. This is not a precompiled plugin or an executed UHT/UBT build.
+
+SOURCE-ART AND COLLISION DATA — PASS
+- All 145 original ground images were inspected against newly authored native-resolution masks.
+- All three mask generators reproduce their PNGs from the supplied source art and reviewed authoring data with --check.
+- 228,080,356 native pixels are registered without downsampling or interpolation.
+- Every collision PNG is binary/opaque, has the original art's dimensions and exactly matches every packed runtime bit.
+- All 145 original artwork SHA-256 hashes match the reviewed authoring records.
+- 1,663 reviewed floor/obstacle landmarks pass.
+- All 145 arrival disks clear the exact blocked-pixel rectangles; all have extra clearance for a complete 24-unit placement step.
+- Deterministic full-registry regeneration with --check passes.
+- Native NeoFarm shoreline: 92 verified reference vertices, 1672 x 941 pixels, 738,796 safe cells; source hash, PNG, JSON and compiled header agree. Existing two-source-pixel conservative shoreline inset retained.
+- Guardian anchors: 20 Paradox species / 40 idle poses match original PNG hashes, source manifests and atlas frame pixels. Generated metadata/header match.
+
+PUBLIC MAP ARRIVAL AND PLACEMENT — PASS
+- 145 / 145 maps pass the native exact-disk/swept-disk probe at the shipped 10,000-unit width and 34-unit footprint radius.
+- 4,389,872 reachable lattice cells; 4,769,455 checked movement edges; smallest arrival component 3,118 cells.
+- The reported source006 tiny lattice pocket was corrected by choosing a roomier entrance in the same main floor component.
+- Full records and registry/core hashes: Docs/PUBLIC_MAP_TRAVERSAL_VALIDATION.json.
+
+PRIVATE CAMPAIGN ROUTES — PASS
+- All 33 distinct source artworks used across both campaigns received an additional independent review. Reported walls, floor plates, stairs, bridges and teleporter approaches were corrected and rechecked.
+- Relay: 18 maps, 54 physical NPC positions, 6 championship aliases, 36 portal anchors (34 active). 462,527 candidate movement edges tested; minimum interaction spacing 399.44 world units.
+- Chronicles: 18 maps, 92 physical NPC positions, 36 portal anchors (34 active). 586,205 candidate movement edges tested; minimum interaction spacing 397.27 world units.
+- Every selected NPC/portal has a route from its entrance; each route edge is rechecked in reverse through the exact collision core.
+- Reports: Docs/RELAY_MAP_VALIDATION.json and Docs/CHRONICLES_MAP_VALIDATION.json.
+
+PORTABLE GAMEPLAY TESTS — PASS
+All 21 C++17 test binaries completed successfully after the final collision boundary correction. These exercise real portable rules; they do not compile Unreal modules.
+
+Audio routing core: 109 checks passed
+PASS: 44 battle-presentation checks; complete traces, terminal strikes, SP/HP replay, reserves and bounded draws.
+PASS Chronicles ordered routes, all17 unique crest+guardian gate, explicit quest turn-in, isolated exact10 mastery rules
+Exact image collision: 15947 checks passed
+Evolution core: 74 checks passed.
+Farm collision core: 32733 checks passed
+farm session core: 12330 checks passed
+Field movement regression core: 27 checks passed
+PASS: 915 checks; combat, reserves/SP, activity rollover, XP, ranked energy/calendar/grades/Elo.
+PASS: 16 initiative checks; two-hit mirrors, fair stable ties, SPD dominance, replay/arrival independence, reserves and command fencing.
+Nameplate core: 333 checks passed
+Progression core: 632 checks passed.
+Recovery core: 49 checks passed.
+PASS Relay championship, defeat/reclaim, legacy backfill, Shiny mastery reassignment, saturation and real-party XP milestone invariants
+relay session core: 17133 checks passed
+Rival habitat core: 25 checks passed.
+Scan/NeoDex core: 1561 checks passed
+Season core: 120 checks passed.
+Starter core: 29 checks passed.
+Tamer catalogue core: 2275 checks passed
+Firewall variety core: 3387 checks passed
+
+SOURCE REGRESSION CHECKS — PASS
+- 9 source checks across 139 C++ files, including literals, replicated containers, API patterns and inherited-member shadowing.
+- 11 source-regression fixture tests.
+- Unity declaration fixtures: 2 pass; 1 optional untouched-baseline constant comparison skipped.
+- Targeted importer review found no concrete compile/API blocker, but an installed Unreal toolchain is still required to establish compilation.
+
+PACKAGE VALIDATION
+- Standalone overlay command: python Tools/validate_plugin.py --source-update --retained-firewall.
+- Extracted standalone ZIP validation: 133 checks passed, zero warnings/errors; 12 checks of deliberately retained original artwork/audio bytes skipped. All new collision masks and tamer artwork were checked. See Docs/VALIDATION.md for the details.
+- The ZIP packager verifies CRCs, every UPDATE_MANIFEST.json file size/SHA-256, all source files, all 145 new masks, 2,048 tamer frames and 64 tamer sheets. Retained large original asset trees are deliberately absent from this update overlay.
+
+NOT EXECUTED / ACCEPTANCE LIMITS
+UHT, UBT, editor import, cooking, packaged client/server execution, actual Paper2D registration automation, live network movement and hands-on rendered traversal were not executed. Native raster parity is exact; visual classification is a reviewed interpretation of flat artwork, not proof that every decorative pixel has an objectively unique collision meaning. Genuine disconnected platforms remain disconnected.
+
+After merging, rebuilding and running Tools > Neomon NXT: Repair Playable Maps + Collision (145 / 145), save and restart the editor/host, then follow Docs/UPGRADE_1.8.1.md. That guide includes the supplied Unreal registration tests, Verdant Fault checks, narrow routes, NeoFarm north/south alignment, reconnection recovery and two-client checks. Keep host/client registries identical. No save deletion is required.

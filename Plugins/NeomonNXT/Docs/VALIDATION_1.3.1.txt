@@ -1,0 +1,104 @@
+$ bash Tools/run_core_tests.sh
+PASS: 44 battle-presentation checks; complete traces, terminal strikes, SP/HP replay, reserves and bounded draws.
+PASS: 915 checks; combat, reserves/SP, activity rollover, XP, ranked energy/calendar/grades/Elo.
+
+$ python Tools/validate_plugin.py
+# Neomon NXT Plugin Validation — PASS
+
+- Checks passed: **86**
+- Warnings: **0**
+- Errors: **0**
+
+## Passed
+- ✅ **Plugin descriptor** — Neomon NXT, content-enabled
+- ✅ **Module NeomonNXTRuntime** — expected Runtime, got Runtime
+- ✅ **Module NeomonNXTEditor** — expected Editor, got Editor
+- ✅ **Plugin dependency Paper2D** — enabled
+- ✅ **Plugin dependency CommonUI** — enabled
+- ✅ **Plugin dependency EnhancedInput** — enabled
+- ✅ **Species capacity** — 502 slots
+- ✅ **Supplied species split** — 370 supplied + 132 reserved content slots
+- ✅ **Species IDs** — all unique
+- ✅ **Evolution graph** — 500 routes
+- ✅ **Evolution targets** — all resolve
+- ✅ **Playable atlas separation** — 145 real uploaded habitats only; the requested 146th real habitat is not fabricated from a collision mask
+- ✅ **Requested map capacity** — 146 requested slots, 1 real level artwork still missing from upload
+- ✅ **Regions** — {1: 49, 2: 49, 3: 47}
+- ✅ **Wild habitats** — all maps have species pools
+- ✅ **Bundled raw assets** — directory present
+- ✅ **Map source textures** — 145/145 real playable map images present
+- ✅ **Collision masks hidden from Atlas** — groundSource and collisionSource sets are disjoint
+- ✅ **Collision data coverage** — every real map has supplied or derived collision data
+- ✅ **Runtime collision grids** — 145/145 packed walkability grids valid
+- ✅ **Collision grid resolution** — all playable habitats use 256px-wide aspect-preserving hidden collision grids
+- ✅ **Normal sheets** — 370/370 present
+- ✅ **Normal portraits** — 370/370 present
+- ✅ **CyberParadox sheets** — 370/370 present
+- ✅ **CyberParadox portraits** — 370/370 present
+- ✅ **Shiny sheets** — 370/370 present
+- ✅ **Shiny portraits** — 370/370 present
+- ✅ **Tamer walk frames** — 4 tamers × 8 directions × 4 frames present
+- ✅ **Map soundtrack mapping** — all exploration/combat refs map to bundled OGG imports
+- ✅ **No join password** — explicitly documented in runtime/UI
+- ✅ **Admin host gate** — AdminHostPassword present
+- ✅ **Host-and-play** — single explicit Unreal listen travel URL used
+- ✅ **Admission control** — capacity gate + in-engine account RPC authentication present
+- ✅ **Combat command set** — no Struggle action
+- ✅ **UHT-safe replicated profile** — no TMap/TSet inside replicated FNeomonPlayerProfile
+- ✅ **Replicated inventory representation** — inventory uses replication-safe FNeomonInventoryEntry array
+- ✅ **No external account HTTP modules** — runtime Build.cs has no HTTP/HTTPServer account dependency
+- ✅ **UE5.8 editor Projects linkage** — NeomonNXTEditor links Projects for IPluginManager
+- ✅ **In-engine account SaveGame** — host account database uses Unreal USaveGame slot NeomonNXT_Accounts
+- ✅ **No external/token account system** — no HTTP endpoint, auth port, signing secret, session token, or travel-token symbols remain
+- ✅ **Portable password crypto** — password hashing uses self-contained SHA-256/HMAC/PBKDF2 and cannot hit an unimplemented platform SHA stub
+- ✅ **Gameplay spawn/RPC auth gate** — account RPC authenticates before spawn and gameplay RPCs are gated
+- ✅ **GameInstance-independent MainMenu networking** — host/join UI works with any UGameInstance; no brittle custom GameInstance cast
+- ✅ **Single listen travel path** — host uses OpenLevel listen URL only; no overlapping EnableListenServer pre-call
+- ✅ **PlayerState RPC auth gate** — 14/14 PlayerState Server RPCs require authenticated profile
+- ✅ **AI rival UBoxComponent completeness** — BoxComponent header included before Bounds access
+- ✅ **Battle widget shadow safety** — no UWidget::Slot shadowing in member code
+- ✅ **HUD TObjectPtr page construction** — page builder returns raw pointer for TObjectPtr assignment
+- ✅ **UE5.8 editable text box styling** — no removed UEditableTextBox::SetBackgroundColor calls
+- ✅ **TSubclassOf spawn resolution** — TSubclassOf values normalized with .Get() before ternaries
+- ✅ **UE5.8 ToolMenus availability** — uses IToolMenusModule::IsAvailable
+- ✅ **UE5.8 FString TrimCharInline** — passes required bool* parameter
+- ✅ **UHT property metadata syntax** — no metadata keys appear outside meta=(...)
+- ✅ **UE5.8 actor net setters** — no deprecated direct actor net-setting assignments
+- ✅ **Server RPC implementations** — 31/31 present
+- ✅ **Client RPC implementations** — 6/6 present
+- ✅ **NetMulticast RPC implementations** — 0/0 present
+- ✅ **Playable-map runtime asset path** — runtime resolves only dedicated repaired SP_PlayMap assets; legacy collision-polluted SP_Map slots are never rendered
+- ✅ **Map orientation** — front-facing +90 Paper2D roll + mirrored local X + +90 top-down camera yaw reproduces source up/down and left/right on screen
+- ✅ **Tamer directional facing** — authored left/right frames remain direct under the compensated top-down camera/sprite handedness transform
+- ✅ **No-drift field movement** — release/menu state clears velocity/input and uses near-instant braking with a controlled handheld-RPG walk speed
+- ✅ **Walk animation stop/start** — tamer walk flipbook plays only while moving/input is active and stops when stationary
+- ✅ **Collision-mask movement enforcement** — hidden collision grid is queried by field movement/server correction
+- ✅ **Sprite alpha and depth defaults** — masked field sprites omit quad shadows/custom-depth and sort visual planes independently of movement
+- ✅ **Atlas playable-only content** — Atlas enumerates real map registry and uses dedicated playable-map textures
+- ✅ **Framework source surfaces** — 7 critical surfaces present
+- ✅ **Walking-only wild encounters** — no wild-battle button RPC remains; server encounter rolls are distance/step driven
+- ✅ **Walkable map presentation** — map sprite is front-facing on XY, normalized, and handedness-corrected at runtime
+- ✅ **Field camera zoom** — orthographic follow camera supports mouse-wheel zoom
+- ✅ **Exploration-first HUD** — full menu collapses during field exploration and has explicit return-to-field controls
+- ✅ **Visual UI thumbnails** — animated partner portraits, Atlas map thumbnails, and tamer thumbnails use imported content
+- ✅ **HUD widget shadow safety** — no member-function local named Slot can hide UWidget::Slot under warnings-as-errors
+- ✅ **Follower trail behavior** — follower uses a collision-free recorded trail instead of occupying the player position
+- ✅ **Battle presentation animation** — server turn events drive client lunge/hit/damage/effect animation
+- ✅ **Presentation polish import** — 18 canonical UI/farm/shop/battle-effect source assets are present and have a dedicated fast importer
+- ✅ **Map safe spawn metadata** — 145/145 real habitats have collision-derived safe spawn coordinates
+- ✅ **Per-client habitat isolation** — one client-local renderer owns the active map; legacy zone surfaces are hidden
+- ✅ **True top-down field camera** — map/tamer/follower use the compensated source-image orientation under the overhead camera
+- ✅ **Readable field character scale** — larger tamer/follower defaults and closer top-down zoom are configured
+- ✅ **Runtime habitat recovery** — map sprite fallback + per-map safe spawn are applied without rebuilding PublicWorld
+- ✅ **Canonical map-zone identity recovery** — legacy PublicWorld map ids recover from deterministic actor names/grid
+- ✅ **Stable generated map identity** — level builder no longer reruns construction after assigning MapId/MapSprite
+- ✅ **Legacy field visual migration** — existing projects using v1.2.2 visual defaults auto-upgrade at runtime
+- ✅ **Collision footprint probes** — walkability uses Paper2D pivot conversion plus center/cardinal/diagonal tamer-footprint samples
+- ✅ **Playable-map repair tool** — dedicated one-click reimport uses only real groundSource art and keeps masks hidden
+- ✅ **UE5.8 TArray RemoveAt shrinking enum** — no obsolete bool third arguments remain
+
+## Scope
+This validator checks the plugin package, data registries, source contracts, uploaded asset coverage, RPC body presence, and important Neomon NXT invariants. It is **not** a substitute for UnrealBuildTool/UHT compilation in an installed Unreal Engine 5.8 toolchain.
+
+
+No Unreal Engine installation is present: UBT/UHT, UMG rendering and multiplayer PIE were not executed.

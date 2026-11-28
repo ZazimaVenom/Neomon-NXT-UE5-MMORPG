@@ -1,0 +1,18 @@
+NEOMON NXT 1.9.1 — LINK FIX VALIDATION
+
+Evidence: supplied Log(10).txt, build started 2026-10-07T12:40:54Z.
+- UHT completed (88 generated files written).
+- The new runtime/editor C++ files compiled, including Custom Depth and GhostLine tests.
+- The sole reported unresolved symbol is UWidgetComponent class construction in the editor module (LNK2019), followed by the summary LNK1120 error for one unresolved external.
+- The editor Build.cs did not directly declare UMG. The runtime Build.cs already did.
+
+Fix: add UMG to NeomonNXTEditor's private module dependencies. Keep the world-space widget checks and all rendering functionality enabled.
+
+Executed checks:
+- Compared against the delivered 1.9.0 ZIP: the only changed file under Source is NeomonNXTEditor.Build.cs; all .cpp/.h/.inl gameplay and automation sources are byte-identical.
+- Parsed actual old and corrected dependency declarations: old lacks UMG; corrected contains UMG; the dependency-set change is exactly UMG.
+- Audited the other new editor sources: ImageCore, DeveloperToolSettings, Paper2D, Engine, UnrealEd, Json/JsonUtilities and Projects already have direct dependencies.
+- The extracted cumulative package passed 146 checks, 0 warnings and 0 errors; 12 retained original-asset byte checks were skipped. The new direct-editor-UMG linkage guard passed. Full results are in VALIDATION.md.
+- Release packaging checks every manifest hash, ZIP CRC, complete source coverage, 145 collision masks, 2048 tamer frames and 64 reference sheets.
+
+No full UE5.8 build was executed in this editing environment. The previous 1.9.0 native/content/progression results remain applicable to the unchanged gameplay source and data; they were not rerun merely for a Build.cs dependency change. The user's log is evidence of pre-fix UHT/C++ compilation, not proof of a successful corrected editor link. Rebuild Development Editor / Win64 in the installed project.

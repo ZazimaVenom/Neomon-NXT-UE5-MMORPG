@@ -1,0 +1,48 @@
+Neomon NXT 1.15.0 — validation record
+Baseline: working 1.14.1, descriptor version 50. Output descriptor version 51.
+
+PASS — All 25 baseline archive volumes extracted with CRC verification, then
+       overlaid with the verified 1.14.1 update. All three new RawAssets volumes
+       extracted successfully; original uploaded image/mask bytes preserved.
+PASS — 145 distinct artwork replacements and 145 matching binary masks. All
+       map IDs, source asset paths, habitat ranges, wild pools, soundtrack refs,
+       and 18 Relay +18 Chronicles +31 GhostLine source mappings preserved.
+       23 source canvases changed dimensions. Two supplied masks are unchanged.
+PASS — 228,082,149 native collision cells agree exactly with uploaded masks.
+       Source SHA256/SHA1 verified. Forty safe arrivals recalculated; every
+       registered spawn clears the default 34-world-unit collision footprint.
+PASS — 145 public placement graphs; 4,487,775 exact swept-disk edges checked.
+       Smallest graph: 1,473 reachable cells. Registration --check is stable.
+PASS — All 67 campaign placement graphs: 54 Relay, 92 Chronicles and 141
+       GhostLine physical NPC anchors, plus 134 portal anchors. Every anchor
+       has a collision-clear route. Minimum spacing 397.27 world units.
+PASS — 34 C++17 portable core suites compiled and executed, including collision,
+       field movement, campaigns, persistent AI training and WORLD chat.
+PASS — 36 sprite mapping cases; 12 private pivot/PPU transform cases, no public
+       zone required, plus saved placement rollback and stale-content guards.
+PASS — 39 PowerShell build-helper regression checks; all four changed scripts
+       parse. Rejects stale artwork, masks, registry, receipt and saved assets.
+PASS — 12 C++ source regression checks across 193 files, including the previous
+       WORLD chat API correction. These are not a real Unreal compilation.
+
+PASS — Full installed-plugin validation: 201 checks, zero warnings/errors.
+
+See Docs/VALIDATION.md for the full plugin validation result, and the four
+map/campaign JSON reports plus MAP_COLLISION_VALIDATION.md for measured data.
+
+VISUAL REVIEW — Overview overlays inspected for all 145 map/mask pairs, plus
+       eight detailed views. No wrong-map pair or broad coordinate offset seen.
+       Uploaded masks include detached floor components and narrow seams, most
+       notably 032,036,037,056 and136. Exact authored pixels were preserved;
+       inspect intended traversal in-engine rather than assuming all visible
+       islands are reachable.
+
+NOT RUN HERE — UE5.8 UHT/UnrealBuildTool compile, actual asset import/save,
+       editor automation, cook/package, packaged launch, live multiplayer and
+       visual traversal acceptance. No Unreal installation is available here.
+       The added editor automation compares every imported texture source pixel
+       to its PNG and checks real Paper2D geometry/collision registration.
+
+Required user step: rebuild Development Editor, run Repair Playable Maps +
+Collision to 145/145, restart, then Build_Windows.cmd. Use matching host/client
+builds. Preserve accounts and saves; do not start a new game for this update.
