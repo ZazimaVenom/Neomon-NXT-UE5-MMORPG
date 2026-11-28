@@ -1,0 +1,426 @@
+{
+  "schema": "neomon-smooth-400-v1",
+  "id": "cyborg_champion_001",
+  "name": "Kilnjawmon",
+  "stage": "Champion",
+  "family": "cyborg_robotic",
+  "original_roster_id": "cyborg_champion_001",
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "source_canvas": {
+    "w": 1536,
+    "h": 1024
+  },
+  "source_cell": {
+    "w": 512,
+    "h": 512
+  },
+  "common_scale": 0.78125,
+  "extraction": {
+    "mode": "grid_cells"
+  },
+  "source_origins_space": "grid_cell",
+  "resampling": "LANCZOS_DOWNSAMPLE",
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "source_origin": {
+    "x": 256,
+    "y": 448
+  },
+  "origin": {
+    "x": 200.0,
+    "y": 350.0
+  },
+  "transparent_guard_px": 4,
+  "material_alpha_threshold_for_diagnostics_only": 32,
+  "source_origins": {
+    "idle": {
+      "x": 256,
+      "y": 472
+    },
+    "idle_2": {
+      "x": 248,
+      "y": 472
+    },
+    "walk_r": {
+      "x": 247,
+      "y": 472
+    },
+    "walk_l": {
+      "x": 273,
+      "y": 428
+    },
+    "attack_start": {
+      "x": 258,
+      "y": 421
+    },
+    "attack_end": {
+      "x": 256,
+      "y": 418
+    }
+  },
+  "registration": {
+    "kind": "visually_reviewed_pose_origins",
+    "note": "Use these per-pose body/ground anchor coordinates for game placement; see registration_review for estimation and approval method."
+  },
+  "registration_review": {
+    "source_sha256": "f77f2252a39c3bd6a16d5b2e1c69983e9f1d201ccad35210c14b142ebf6a7e8f",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth source/native400 reviewed. Rust-red tusked quadruped, cream chest, steel muzzle kiln and orange-lit backpack/leg machinery retained. Blink idle distinct, opposite mechanical steps, crouch warmup and compact fireball release. Four legs and equipment coherent, full tail and FX contained. Annotated anchors reviewed under paws, consistent body scale and clean checker.",
+    "proposal_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/qa/cyborg_champion_001/registration_proposal.json",
+    "contact_sha256": "dcee9021abaefa9a71c858cad68227276b4f2d0efa7d9212b6ff817569861bf2",
+    "method": "Largest alpha>32 connected component; lowest supported central rows and lower support-span midpoint. Geometry only; manual review required.",
+    "status": "VISUALLY_APPROVED"
+  },
+  "source_sha256": "f77f2252a39c3bd6a16d5b2e1c69983e9f1d201ccad35210c14b142ebf6a7e8f",
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "8005fe05cc0e777e1b72eb55fd85f2c0bfa625e676a3bd86bb46be35450c41d9",
+      "rgba_sha256": "b2f0ed3f9de9f9e9d349472cd1dc94c863d9d852dee6f70a94ccea12f3d3933f",
+      "source_rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        43,
+        123,
+        468,
+        472
+      ],
+      "source_alpha_bounds": [
+        0,
+        33,
+        502,
+        510
+      ],
+      "alpha_bounds": [
+        0,
+        26,
+        392,
+        399
+      ],
+      "material_alpha_bounds": [
+        34,
+        96,
+        365,
+        369
+      ],
+      "largest_axis_occupancy": 0.8275,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 200.0,
+        "y": 368.75
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.921875
+      },
+      "duration_ms": 220
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "c2dadbe4ae17198de8fdfa4764ca454837be591d59508f73f9a4059beb4b0845",
+      "rgba_sha256": "e8cfe8cd13e53103d73227f07b1e3c433aa581d3c9c5a7ca8e8fd764a68ffccc",
+      "source_rect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        35,
+        128,
+        461,
+        472
+      ],
+      "source_alpha_bounds": [
+        9,
+        21,
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        7,
+        16,
+        400,
+        400
+      ],
+      "material_alpha_bounds": [
+        28,
+        100,
+        360,
+        369
+      ],
+      "largest_axis_occupancy": 0.83,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 193.75,
+        "y": 368.75
+      },
+      "pivot": {
+        "x": 0.484375,
+        "y": 0.921875
+      },
+      "duration_ms": 220
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "791ea9d6b1faf5b1a30471dc832fdfa07bf0962baf5037c2851d162d4d09cf8e",
+      "rgba_sha256": "528c4161eca7aab9f8134a93ed88f2cb95ffd6d626ee35b04e1174b01df31bca",
+      "source_rect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        21,
+        141,
+        474,
+        472
+      ],
+      "source_alpha_bounds": [
+        0,
+        23,
+        496,
+        512
+      ],
+      "alpha_bounds": [
+        0,
+        18,
+        388,
+        400
+      ],
+      "material_alpha_bounds": [
+        16,
+        110,
+        370,
+        369
+      ],
+      "largest_axis_occupancy": 0.885,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 192.96875,
+        "y": 368.75
+      },
+      "pivot": {
+        "x": 0.482421875,
+        "y": 0.921875
+      },
+      "duration_ms": 150
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "0ed51eebbc882b7e2b133d198fe6a2264699169351615d32120d8ea6c97c37b8",
+      "rgba_sha256": "3310723499195335990384770d812149f647d6e00227818c42f4a2d35f93b100",
+      "source_rect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        39,
+        103,
+        508,
+        428
+      ],
+      "source_alpha_bounds": [
+        0,
+        5,
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        0,
+        4,
+        400,
+        400
+      ],
+      "material_alpha_bounds": [
+        30,
+        80,
+        397,
+        335
+      ],
+      "largest_axis_occupancy": 0.9175,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 213.28125,
+        "y": 334.375
+      },
+      "pivot": {
+        "x": 0.533203125,
+        "y": 0.8359375
+      },
+      "duration_ms": 150
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "16c3833516f89fb916ac235406a1bd7d154c70adda3d0b3d9e50373fb6a35e49",
+      "rgba_sha256": "a75be4aa747d8c6f270436ea3fd3ec0bfcf26042da6baa5351f2d7e4627e8860",
+      "source_rect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        34,
+        112,
+        482,
+        421
+      ],
+      "source_alpha_bounds": [
+        0,
+        0,
+        512,
+        488
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        400,
+        381
+      ],
+      "material_alpha_bounds": [
+        27,
+        88,
+        376,
+        329
+      ],
+      "largest_axis_occupancy": 0.8725,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 201.5625,
+        "y": 328.90625
+      },
+      "pivot": {
+        "x": 0.50390625,
+        "y": 0.822265625
+      },
+      "duration_ms": 180
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "d5098cb7aa2105e38ef40f1a117e493ad843b0475113ca16da2e8d0897a9f6da",
+      "rgba_sha256": "303faca4d3f167b2ef4b4380130d3c49379855b802a2dda79146be890a4292ee",
+      "source_rect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        10,
+        122,
+        503,
+        419
+      ],
+      "source_alpha_bounds": [
+        1,
+        0,
+        512,
+        464
+      ],
+      "alpha_bounds": [
+        1,
+        0,
+        400,
+        363
+      ],
+      "material_alpha_bounds": [
+        7,
+        95,
+        393,
+        327
+      ],
+      "largest_axis_occupancy": 0.965,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 200.0,
+        "y": 326.5625
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.81640625
+      },
+      "duration_ms": 160
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "73c2bb80415b162b60cb020560f58dab7d6f02a01e7147cdd3f8799017c6af07"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "source_sha256": "f77f2252a39c3bd6a16d5b2e1c69983e9f1d201ccad35210c14b142ebf6a7e8f",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth source/native400 reviewed. Rust-red tusked quadruped, cream chest, steel muzzle kiln and orange-lit backpack/leg machinery retained. Blink idle distinct, opposite mechanical steps, crouch warmup and compact fireball release. Four legs and equipment coherent, full tail and FX contained. Annotated anchors reviewed under paws, consistent body scale and clean checker.",
+    "checks": {
+      "original_character_identity_preserved": true,
+      "smooth_redrawn_art_not_pixel_upscale": true,
+      "face_and_limbs_clear_at_400": true,
+      "large_subject_occupancy": true,
+      "six_correct_distinct_poses": true,
+      "anatomy_and_equipment_consistent": true,
+      "complete_unclipped_poses_and_effects": true,
+      "transparent_background_clean": true,
+      "shared_scale_and_registration_reviewed": true
+    },
+    "status": "PASS"
+  }
+}

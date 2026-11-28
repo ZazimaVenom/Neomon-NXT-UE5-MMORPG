@@ -1,0 +1,422 @@
+{
+  "schema": "neomon-smooth-400-v1",
+  "id": "cyborg_in_training_004",
+  "name": "Patchloommon",
+  "stage": "In-Training (Baby II)",
+  "family": "cyborg_robotic",
+  "original_roster_id": "04_patchloommon",
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "source_canvas": {
+    "w": 1536,
+    "h": 1024
+  },
+  "source_cell": {
+    "w": 512,
+    "h": 512
+  },
+  "common_scale": 0.78125,
+  "resampling": "LANCZOS_DOWNSAMPLE",
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "source_origin": {
+    "x": 256,
+    "y": 448
+  },
+  "origin": {
+    "x": 200.0,
+    "y": 350.0
+  },
+  "transparent_guard_px": 4,
+  "material_alpha_threshold_for_diagnostics_only": 32,
+  "source_origins": {
+    "idle": {
+      "x": 260,
+      "y": 440
+    },
+    "idle_2": {
+      "x": 248,
+      "y": 441
+    },
+    "walk_r": {
+      "x": 248,
+      "y": 446
+    },
+    "walk_l": {
+      "x": 278,
+      "y": 401
+    },
+    "attack_start": {
+      "x": 282,
+      "y": 415
+    },
+    "attack_end": {
+      "x": 240,
+      "y": 411
+    }
+  },
+  "registration": {
+    "kind": "visually_reviewed_pose_origins",
+    "note": "Use these per-pose body/ground anchor coordinates for game placement; see registration_review for estimation and approval method."
+  },
+  "registration_review": {
+    "source_sha256": "7cb5e99a1ed30f4058bb4fc3fb29bfc1baf3c014281c36432d6ba346f4fcf6f6",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth redraw/native400 reviewed: lilac tufted baby, cream face, teal forehead gem, silver plates and tail cuff retained. Happy idle and opposite walks distinct, focused crouch anticipates compact cyan shot. Clean outlines, complete anatomy, all effects contained. Annotated foot origins visually track body base with tail and shot excluded; common body scale.",
+    "proposal_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/qa/cyborg_in_training_004/registration_proposal.json",
+    "contact_sha256": "73062706ca24230b6ddc577260aaab7c06e484e363fcce42133a1765a99a97b9",
+    "method": "Largest alpha>32 connected component; lowest supported central rows and lower support-span midpoint. Geometry only; manual review required.",
+    "status": "VISUALLY_APPROVED"
+  },
+  "source_sha256": "7cb5e99a1ed30f4058bb4fc3fb29bfc1baf3c014281c36432d6ba346f4fcf6f6",
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "962104d17cf9532b8bc3cd891d41e986a30bd838cc8e1395a7f2cfa35ade53b2",
+      "rgba_sha256": "03c95c1105eddc4cf7b4f085833d8ea31cc26c935de594b7ed45841f390fa820",
+      "source_rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        74,
+        147,
+        447,
+        440
+      ],
+      "source_alpha_bounds": [
+        35,
+        31,
+        500,
+        494
+      ],
+      "alpha_bounds": [
+        27,
+        24,
+        391,
+        386
+      ],
+      "material_alpha_bounds": [
+        57,
+        115,
+        349,
+        344
+      ],
+      "largest_axis_occupancy": 0.73,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 203.125,
+        "y": 343.75
+      },
+      "pivot": {
+        "x": 0.5078125,
+        "y": 0.859375
+      },
+      "duration_ms": 220
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "511a42a510d0a853ae1e57d04972c48a3e97955fd8c5d7d99a44c4d18c0c04a1",
+      "rgba_sha256": "b3d3d1f52ed92f4e883acb5b9dec4723fb8834760879b5766e9f2621bdfe42d2",
+      "source_rect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        66,
+        147,
+        432,
+        441
+      ],
+      "source_alpha_bounds": [
+        1,
+        21,
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        1,
+        16,
+        400,
+        400
+      ],
+      "material_alpha_bounds": [
+        51,
+        115,
+        338,
+        344
+      ],
+      "largest_axis_occupancy": 0.7175,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 193.75,
+        "y": 344.53125
+      },
+      "pivot": {
+        "x": 0.484375,
+        "y": 0.861328125
+      },
+      "duration_ms": 220
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "e361d4f118f532485c64250d14757d5689cedfce723786e6f4123430df78fc20",
+      "rgba_sha256": "7f04cb6f1b17aa037c30cbb5b00273b128daa925ef3f6fc562c3ef8dcbf6ceb5",
+      "source_rect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        55,
+        147,
+        431,
+        446
+      ],
+      "source_alpha_bounds": [
+        0,
+        31,
+        460,
+        512
+      ],
+      "alpha_bounds": [
+        0,
+        24,
+        356,
+        400
+      ],
+      "material_alpha_bounds": [
+        43,
+        115,
+        337,
+        348
+      ],
+      "largest_axis_occupancy": 0.735,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 193.75,
+        "y": 348.4375
+      },
+      "pivot": {
+        "x": 0.484375,
+        "y": 0.87109375
+      },
+      "duration_ms": 150
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "5de4650a4ec1225e1defabb82951399c1ea1a2ef9875d495d1ee38f8b93bad0e",
+      "rgba_sha256": "e360c5ad5d90ecab5bd5be08b0fca551c5fac0a67a28fe34be18e65495351899",
+      "source_rect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        90,
+        113,
+        468,
+        401
+      ],
+      "source_alpha_bounds": [
+        0,
+        1,
+        506,
+        512
+      ],
+      "alpha_bounds": [
+        0,
+        1,
+        395,
+        400
+      ],
+      "material_alpha_bounds": [
+        70,
+        89,
+        366,
+        313
+      ],
+      "largest_axis_occupancy": 0.74,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 217.1875,
+        "y": 313.28125
+      },
+      "pivot": {
+        "x": 0.54296875,
+        "y": 0.783203125
+      },
+      "duration_ms": 150
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "50580db4c3383ab47e6583105fbd9dc7a519805cde1a2be05c8fd5eae3f9e400",
+      "rgba_sha256": "7953754653db124db58ffced0a8b62acd75d3630c8419bed09c0366ede9d6b10",
+      "source_rect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        38,
+        95,
+        447,
+        415
+      ],
+      "source_alpha_bounds": [
+        5,
+        0,
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        4,
+        0,
+        400,
+        400
+      ],
+      "material_alpha_bounds": [
+        30,
+        74,
+        349,
+        324
+      ],
+      "largest_axis_occupancy": 0.7975,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 220.3125,
+        "y": 324.21875
+      },
+      "pivot": {
+        "x": 0.55078125,
+        "y": 0.810546875
+      },
+      "duration_ms": 180
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "b3e22aec08aba21ad8ec8f1df00289fde20479566150e935c974cadbdd508928",
+      "rgba_sha256": "6374c8eb1403ddb7b866201d9a4ee0c33985b39e8b748bd4a9850bf58211e065",
+      "source_rect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        43,
+        94,
+        481,
+        411
+      ],
+      "source_alpha_bounds": [
+        1,
+        0,
+        494,
+        494
+      ],
+      "alpha_bounds": [
+        1,
+        0,
+        386,
+        383
+      ],
+      "material_alpha_bounds": [
+        33,
+        74,
+        376,
+        321
+      ],
+      "largest_axis_occupancy": 0.8575,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 187.5,
+        "y": 321.09375
+      },
+      "pivot": {
+        "x": 0.46875,
+        "y": 0.802734375
+      },
+      "duration_ms": 160
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "ef34112dcb9aa37b4099717db3132c8d6a3bbc315b39adcfe13048ce58ac2bfd"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "source_sha256": "7cb5e99a1ed30f4058bb4fc3fb29bfc1baf3c014281c36432d6ba346f4fcf6f6",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth redraw/native400 reviewed: lilac tufted baby, cream face, teal forehead gem, silver plates and tail cuff retained. Happy idle and opposite walks distinct, focused crouch anticipates compact cyan shot. Clean outlines, complete anatomy, all effects contained. Annotated foot origins visually track body base with tail and shot excluded; common body scale.",
+    "checks": {
+      "original_character_identity_preserved": true,
+      "smooth_redrawn_art_not_pixel_upscale": true,
+      "face_and_limbs_clear_at_400": true,
+      "large_subject_occupancy": true,
+      "six_correct_distinct_poses": true,
+      "anatomy_and_equipment_consistent": true,
+      "complete_unclipped_poses_and_effects": true,
+      "transparent_background_clean": true,
+      "shared_scale_and_registration_reviewed": true
+    },
+    "status": "PASS"
+  }
+}

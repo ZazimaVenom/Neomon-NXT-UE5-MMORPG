@@ -1,0 +1,426 @@
+{
+  "schema": "neomon-smooth-400-v1",
+  "id": "champion_045",
+  "name": "Kestrelguardmon",
+  "stage": "Champion",
+  "family": "normal",
+  "original_roster_id": "champion_045",
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "source_canvas": {
+    "w": 1536,
+    "h": 1024
+  },
+  "source_cell": {
+    "w": 512,
+    "h": 512
+  },
+  "common_scale": 0.78125,
+  "extraction": {
+    "mode": "grid_cells"
+  },
+  "source_origins_space": "grid_cell",
+  "resampling": "LANCZOS_DOWNSAMPLE",
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "source_origin": {
+    "x": 256,
+    "y": 448
+  },
+  "origin": {
+    "x": 200.0,
+    "y": 350.0
+  },
+  "transparent_guard_px": 4,
+  "material_alpha_threshold_for_diagnostics_only": 32,
+  "source_origins": {
+    "idle": {
+      "x": 232,
+      "y": 483
+    },
+    "idle_2": {
+      "x": 234,
+      "y": 482
+    },
+    "walk_r": {
+      "x": 240,
+      "y": 478
+    },
+    "walk_l": {
+      "x": 280,
+      "y": 430
+    },
+    "attack_start": {
+      "x": 250,
+      "y": 432
+    },
+    "attack_end": {
+      "x": 240,
+      "y": 427
+    }
+  },
+  "registration": {
+    "kind": "visually_reviewed_pose_origins",
+    "note": "Use these per-pose body/ground anchor coordinates for game placement; see registration_review for estimation and approval method."
+  },
+  "registration_review": {
+    "source_sha256": "a3893d55a807b5915abab3d77817cb95288e21ae2a4214c3045f81d7e6edbd7c",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth source/native400 reviewed. Slate/gold raptor bird, pale chest, gold shoulder feathers and banded tail preserved. Clear blink idle, opposite bird steps, lowered wing anticipation and golden feather slash release. Two wings/taloned legs coherent, all FX and tail contained. Annotated talon support origins reviewed, clean transparency and consistent body scale.",
+    "proposal_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/qa/champion_045/registration_proposal.json",
+    "contact_sha256": "3f03549bb42de6ae82a4358dc08a13cebd443f1fc9ede552479c725db5fc172b",
+    "method": "Largest alpha>32 connected component; lowest supported central rows and lower support-span midpoint. Geometry only; manual review required.",
+    "status": "VISUALLY_APPROVED"
+  },
+  "source_sha256": "a3893d55a807b5915abab3d77817cb95288e21ae2a4214c3045f81d7e6edbd7c",
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "d3d080c922da36b44d7a5820834b63e027ebb29b0afaf6f285659a529da4407c",
+      "rgba_sha256": "06a29a94242b68fd66e474f6e4552d786be0c82c32916765ae22e6a7ba56c0ab",
+      "source_rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        26,
+        66,
+        416,
+        486
+      ],
+      "source_alpha_bounds": [
+        0,
+        31,
+        504,
+        512
+      ],
+      "alpha_bounds": [
+        0,
+        24,
+        394,
+        400
+      ],
+      "material_alpha_bounds": [
+        20,
+        52,
+        325,
+        380
+      ],
+      "largest_axis_occupancy": 0.82,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 181.25,
+        "y": 377.34375
+      },
+      "pivot": {
+        "x": 0.453125,
+        "y": 0.943359375
+      },
+      "duration_ms": 220
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "0a0e5e392da3d11154a3fd716612819b76d04d78b81ef602cd0719fcc3c4ff7b",
+      "rgba_sha256": "993f45b067965de8e6e3cb8cb9e39e77d3ee9db1b0b4dff11b118674c1d224f5",
+      "source_rect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        31,
+        68,
+        422,
+        486
+      ],
+      "source_alpha_bounds": [
+        7,
+        21,
+        512,
+        502
+      ],
+      "alpha_bounds": [
+        5,
+        16,
+        400,
+        392
+      ],
+      "material_alpha_bounds": [
+        24,
+        53,
+        330,
+        380
+      ],
+      "largest_axis_occupancy": 0.8175,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 182.8125,
+        "y": 376.5625
+      },
+      "pivot": {
+        "x": 0.45703125,
+        "y": 0.94140625
+      },
+      "duration_ms": 220
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "0e24af6c9991e612c13173876f5c640716d64bd95a2a23f8ae1a274a3a66c149",
+      "rgba_sha256": "6a61a922f49e0eb7616675f591175660dfcd562447984a28da1b233a7f4f770f",
+      "source_rect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        13,
+        68,
+        461,
+        481
+      ],
+      "source_alpha_bounds": [
+        1,
+        13,
+        466,
+        512
+      ],
+      "alpha_bounds": [
+        1,
+        19,
+        364,
+        400
+      ],
+      "material_alpha_bounds": [
+        10,
+        53,
+        360,
+        376
+      ],
+      "largest_axis_occupancy": 0.875,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 187.5,
+        "y": 373.4375
+      },
+      "pivot": {
+        "x": 0.46875,
+        "y": 0.93359375
+      },
+      "duration_ms": 150
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "cce0112c264d33c869ce1cdead44b3ef30abeedbf0c3e3d839a6d2d836255b67",
+      "rgba_sha256": "960c52990ce1d0176718b5ca2f383fd24860740bca50ce0b3a66a95795c5c24a",
+      "source_rect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        69,
+        43,
+        502,
+        432
+      ],
+      "source_alpha_bounds": [
+        65,
+        1,
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        51,
+        1,
+        400,
+        400
+      ],
+      "material_alpha_bounds": [
+        54,
+        34,
+        392,
+        338
+      ],
+      "largest_axis_occupancy": 0.845,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 218.75,
+        "y": 335.9375
+      },
+      "pivot": {
+        "x": 0.546875,
+        "y": 0.83984375
+      },
+      "duration_ms": 150
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "ddd2036ed5fcc0b835a5fe816c600b2dd4e02c83fabea553ed6696b3d2bc2ce3",
+      "rgba_sha256": "851376dd4d36748f148066afefabfce0c8d409eef46fa3db6911a35e3ba419e5",
+      "source_rect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        48,
+        92,
+        454,
+        436
+      ],
+      "source_alpha_bounds": [
+        1,
+        19,
+        494,
+        474
+      ],
+      "alpha_bounds": [
+        1,
+        15,
+        386,
+        370
+      ],
+      "material_alpha_bounds": [
+        38,
+        72,
+        355,
+        340
+      ],
+      "largest_axis_occupancy": 0.7925,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 195.3125,
+        "y": 337.5
+      },
+      "pivot": {
+        "x": 0.48828125,
+        "y": 0.84375
+      },
+      "duration_ms": 180
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "a40dd6dafddf254fc4df55fda68256a33358acd838660ed7beeee57ef3f830ba",
+      "rgba_sha256": "ed90dc64b76964c4435f5575158e331923ca86eb2951f3f48a49da9d7f0c7ed2",
+      "source_rect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        21,
+        51,
+        495,
+        430
+      ],
+      "source_alpha_bounds": [
+        13,
+        1,
+        512,
+        488
+      ],
+      "alpha_bounds": [
+        10,
+        1,
+        400,
+        381
+      ],
+      "material_alpha_bounds": [
+        17,
+        40,
+        387,
+        336
+      ],
+      "largest_axis_occupancy": 0.925,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 187.5,
+        "y": 333.59375
+      },
+      "pivot": {
+        "x": 0.46875,
+        "y": 0.833984375
+      },
+      "duration_ms": 160
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "794de6cb13fefa193458f334a4ed0a82cdd3f16d1c3c0eda5487c581bd957ba8"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "source_sha256": "a3893d55a807b5915abab3d77817cb95288e21ae2a4214c3045f81d7e6edbd7c",
+    "reviewer": "/root/neomon_hd_c",
+    "notes": "Reference and smooth source/native400 reviewed. Slate/gold raptor bird, pale chest, gold shoulder feathers and banded tail preserved. Clear blink idle, opposite bird steps, lowered wing anticipation and golden feather slash release. Two wings/taloned legs coherent, all FX and tail contained. Annotated talon support origins reviewed, clean transparency and consistent body scale.",
+    "checks": {
+      "original_character_identity_preserved": true,
+      "smooth_redrawn_art_not_pixel_upscale": true,
+      "face_and_limbs_clear_at_400": true,
+      "large_subject_occupancy": true,
+      "six_correct_distinct_poses": true,
+      "anatomy_and_equipment_consistent": true,
+      "complete_unclipped_poses_and_effects": true,
+      "transparent_background_clean": true,
+      "shared_scale_and_registration_reviewed": true
+    },
+    "status": "PASS"
+  }
+}

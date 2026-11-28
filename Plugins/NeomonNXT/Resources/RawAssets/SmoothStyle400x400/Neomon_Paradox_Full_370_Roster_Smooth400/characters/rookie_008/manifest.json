@@ -1,0 +1,841 @@
+{
+  "schema": "neomon-paradox-procedural-400-v1",
+  "id": "rookie_008",
+  "name": "Ferrikidmon",
+  "display_name": "Paradox Ferrikidmon",
+  "stage": "Rookie",
+  "stage_slug": "rookie",
+  "family": "normal",
+  "variant": "paradox",
+  "method": "procedural_paradox_fx",
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "common_scale": 0.9675,
+  "base_manifest_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/manifest.json",
+  "base_manifest_sha256": "76f9b7809f8bacee2356549b781d1d931f515842388c936cac66a22bfb00929a",
+  "base_sheet_sha256": "6954f597802c46bb81c774e33372e357f7da2a0ae77df6c6f290d246cf3965cf",
+  "base_library_archive": {
+    "local_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/deliverables/Neomon_Smooth400_Normal_Roster.zip",
+    "saved_name": "Neomon_Smooth400_Normal_Roster.zip",
+    "library_file_id": "libfile_860764b461248191bff4b81e4b58446f",
+    "file_id": "file_00000000cb0c823087e0c00551cdf09f",
+    "current_version_number": 0
+  },
+  "canonical_roster": {
+    "path": "/workspace/scratch/b544a55786d2/neomon_hd_work/canonical_input_roster.json",
+    "sha256": "1802fd0feb6a56ea58944dcccaef03a97c394ca1f4d47469a79a3c01fb0102af",
+    "id": "rookie_008"
+  },
+  "style_reference": {
+    "path": "/workspace/scratch/b544a55786d2/upload/Fanglongmon_Paradox_Frame_001(2).png",
+    "sha256": "96d88f3cad6d2c1bda249d814ee6bb3d609777046fdf2315c70f604289ecd0f1",
+    "library_file_id": "libfile_160f70549494819186df60c6a92b54ff"
+  },
+  "provenance": {
+    "method": "procedural_paradox_fx",
+    "renderer": "/workspace/scratch/b544a55786d2/neomon_paradox_work/automated/render_paradox.py",
+    "renderer_sha256": "3ddc36f3c4e48461b569a74cefcd34bb68a0493724b24d7c80a61867daf39606",
+    "config": {
+      "version": "paradox-procedural-v1",
+      "colors": {
+        "cyan": "#00EEFF",
+        "cobalt": "#2A42FF",
+        "violet": "#6100FF",
+        "navy": "#040D28",
+        "hatch": "#0B3F5E",
+        "magenta": "#FA1EE6"
+      },
+      "halo_radius_px": 18,
+      "safe_body_margin_px": 24,
+      "true_content_alpha_threshold": 32,
+      "cleanup": "Only alpha<32 pixels more than 3px from alpha>=32 material are removed; retained pixels are unmodified before common scaling.",
+      "glitch_slashes": 2,
+      "glitch_height_px_range": [
+        6,
+        10
+      ],
+      "compositing": "RGBA source-over; resampling uses premultiplied alpha",
+      "animation": "Existing pose art preserved; idle_2 modulates aura intensity and slash offset; attack_end strengthens compact aura.",
+      "authorization": "dont do it one by one do it really fast automated once you have paradox style set"
+    },
+    "ai_generation": false,
+    "note": "Paradox style was established with imagegen pilots; this roster pass overlays deterministic FX on the finished Smooth400 art. No per-character imagegen claim is made.",
+    "source_palette": "No recolor/global tint. Pixels outside overlay are retained, except common downscale where needed for the halo gutter.",
+    "source_cleanup": "Only alpha<32 pixels more than 3px from alpha>=32 material are removed; retained pixels are unmodified before common scaling."
+  },
+  "registration": {
+    "kind": "inherited_base_origins_with_exact_common_scale_and_per_pose_translation",
+    "formula": "output_origin = base_origin * common_scale + frame.transform translation"
+  },
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "43f8f62045342aa38bbbeaa79f504c6a5bb34babf9a9dd3670b34f49cd2588b6",
+      "rgba_sha256": "8ed59138c7f7719da181d10415fcb4d0f1afe6fcef25e7bfeb9b33f55f6606cb",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/idle.png",
+      "source_sha256": "d2bbecb87c57519fb2bae2564dbd0c66cc05fff6ca5d2c86b8af8bbea89c795c",
+      "base_origin": {
+        "x": 184.375,
+        "y": 367.96875
+      },
+      "origin": {
+        "x": 184.3828125,
+        "y": 362.00976562
+      },
+      "pivot": {
+        "x": 0.4609570312,
+        "y": 0.9050244141
+      },
+      "duration_ms": 220,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 6,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        63,
+        64,
+        308,
+        368
+      ],
+      "clean_body_alpha_bounds": [
+        64,
+        65,
+        307,
+        365
+      ],
+      "material_alpha_bounds": [
+        51,
+        52,
+        320,
+        378
+      ],
+      "alpha_bounds": [
+        50,
+        51,
+        321,
+        379
+      ],
+      "gutter_px": 21,
+      "body_gutter_px": 35,
+      "fx_gutter_px": 21,
+      "removed_near_transparent_speckle_pixels": 5914,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/idle.png",
+          "sha256": "43f8f62045342aa38bbbeaa79f504c6a5bb34babf9a9dd3670b34f49cd2588b6"
+        },
+        "clean_body": {
+          "file": "clean_body/idle.png",
+          "sha256": "f205c2033975cc96886d09a875af591d41152bbafceb75ccda758b1dba6c8022"
+        },
+        "fx_under": {
+          "file": "fx_under/idle.png",
+          "sha256": "6709116098fecd3081227da9e65e8cc9a98b43fb763eba4d853d441b9406dc29"
+        },
+        "fx_over": {
+          "file": "fx_over/idle.png",
+          "sha256": "e73ee463a0f9ff2de06e8d82eb8f7d83d4ad237ded3400d8ec1ad9390aef82cb"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              182.9,
+              259.1
+            ],
+            "length": 146.85,
+            "height": 9.702,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              67,
+              68,
+              303,
+              362
+            ]
+          },
+          {
+            "center": [
+              170.6,
+              303.2
+            ],
+            "length": 129.904,
+            "height": 8.732,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              67,
+              68,
+              303,
+              362
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "idle"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 44232,
+        "overlay_material_pixels": 3040,
+        "opaque_body_pixels_preserved_outside_overlay": 384
+      }
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "4b6f7467db4608cff2d2aa71864ce4532ad0caa6398eca29211a21b55f6d828c",
+      "rgba_sha256": "fe35185b332fb3bee0463692358c21c07e1591e78b7a7c26f6c7723b79063359",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/idle_2.png",
+      "source_sha256": "7a139814339b39012d27a2fcd4afe176c8f04d076ffcfdd622951bf0dcb7649b",
+      "base_origin": {
+        "x": 189.0625,
+        "y": 367.96875
+      },
+      "origin": {
+        "x": 188.91796875,
+        "y": 362.00976562
+      },
+      "pivot": {
+        "x": 0.4722949219,
+        "y": 0.9050244141
+      },
+      "duration_ms": 220,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 6,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        64,
+        67,
+        315,
+        368
+      ],
+      "clean_body_alpha_bounds": [
+        66,
+        68,
+        314,
+        365
+      ],
+      "material_alpha_bounds": [
+        52,
+        55,
+        327,
+        378
+      ],
+      "alpha_bounds": [
+        51,
+        54,
+        328,
+        379
+      ],
+      "gutter_px": 21,
+      "body_gutter_px": 35,
+      "fx_gutter_px": 21,
+      "removed_near_transparent_speckle_pixels": 8483,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/idle_2.png",
+          "sha256": "4b6f7467db4608cff2d2aa71864ce4532ad0caa6398eca29211a21b55f6d828c"
+        },
+        "clean_body": {
+          "file": "clean_body/idle_2.png",
+          "sha256": "4d6277bd226bafb8427066be9eb881382283871cd923bc669bb34c0073a8665a"
+        },
+        "fx_under": {
+          "file": "fx_under/idle_2.png",
+          "sha256": "1a6267e58be0b779fd05a5e09037c279e06cccd1557f21230985b8297129df4e"
+        },
+        "fx_over": {
+          "file": "fx_over/idle_2.png",
+          "sha256": "5b864fd74d72ff2721a6e1c7da8b9997e33a4682bf6fbad4defceb173d50c60e"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              193.06,
+              260.5
+            ],
+            "length": 140.36,
+            "height": 9.57,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              69,
+              72,
+              311,
+              362
+            ]
+          },
+          {
+            "center": [
+              175.2,
+              304.0
+            ],
+            "length": 135.449,
+            "height": 8.613,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              69,
+              72,
+              311,
+              362
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "idle_2"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 44823,
+        "overlay_material_pixels": 2738,
+        "opaque_body_pixels_preserved_outside_overlay": 301
+      }
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "ac1301a088c96d9126ca0b6ef444ef85b6537249aa207bfe37c370ad4f36f471",
+      "rgba_sha256": "dd23506b0e754aed939b6c0ebb49d9f18433ab1f2b6b5aef8384c80724928833",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/walk_r.png",
+      "source_sha256": "d5741528dfc2a4e11528c19832ae293a8e07b427a35f3381785d582dd39ba061",
+      "base_origin": {
+        "x": 184.375,
+        "y": 367.1875
+      },
+      "origin": {
+        "x": 184.3828125,
+        "y": 361.25390625
+      },
+      "pivot": {
+        "x": 0.4609570312,
+        "y": 0.9031347656
+      },
+      "duration_ms": 150,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 6,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        40,
+        70,
+        329,
+        367
+      ],
+      "clean_body_alpha_bounds": [
+        42,
+        71,
+        327,
+        364
+      ],
+      "material_alpha_bounds": [
+        28,
+        58,
+        340,
+        377
+      ],
+      "alpha_bounds": [
+        27,
+        57,
+        341,
+        378
+      ],
+      "gutter_px": 22,
+      "body_gutter_px": 36,
+      "fx_gutter_px": 22,
+      "removed_near_transparent_speckle_pixels": 5618,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/walk_r.png",
+          "sha256": "ac1301a088c96d9126ca0b6ef444ef85b6537249aa207bfe37c370ad4f36f471"
+        },
+        "clean_body": {
+          "file": "clean_body/walk_r.png",
+          "sha256": "e465a5308e1cc8cdada51eed4db12178a38cbcb52ddb1d611a787621d4c204d8"
+        },
+        "fx_under": {
+          "file": "fx_under/walk_r.png",
+          "sha256": "1264969ad3a21510019df3a3f63a9d7620a75cdfb92a6801180355bb8ffb3e05"
+        },
+        "fx_over": {
+          "file": "fx_over/walk_r.png",
+          "sha256": "503b976d1351c9f7b926de0c00543755e43a368ce94826914885ee957b9bf806"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              192.4,
+              260.9
+            ],
+            "length": 161.24,
+            "height": 9.438,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              45,
+              75,
+              323,
+              361
+            ]
+          },
+          {
+            "center": [
+              185.54,
+              303.8
+            ],
+            "length": 179.11,
+            "height": 8.494,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              45,
+              75,
+              323,
+              361
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "walk_r"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 47103,
+        "overlay_material_pixels": 3226,
+        "opaque_body_pixels_preserved_outside_overlay": 385
+      }
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "a4c3369447502ed41cb12479ba9a0b50bfce8ffc093149c6c772dc4e79641796",
+      "rgba_sha256": "e1e2d59a3e5d8c8df7539592905c1b6ab51956cd7c9a8770aec7bb3f75359877",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/walk_l.png",
+      "source_sha256": "a4eee936bbc651b046578e080cd8c313ecb0ac8afdf17871e5de81136ba6852b",
+      "base_origin": {
+        "x": 218.75,
+        "y": 321.875
+      },
+      "origin": {
+        "x": 217.640625,
+        "y": 317.4140625
+      },
+      "pivot": {
+        "x": 0.5441015625,
+        "y": 0.7935351563
+      },
+      "duration_ms": 150,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 6,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        72,
+        46,
+        365,
+        322
+      ],
+      "clean_body_alpha_bounds": [
+        73,
+        48,
+        362,
+        320
+      ],
+      "material_alpha_bounds": [
+        60,
+        35,
+        375,
+        334
+      ],
+      "alpha_bounds": [
+        59,
+        34,
+        376,
+        335
+      ],
+      "gutter_px": 24,
+      "body_gutter_px": 38,
+      "fx_gutter_px": 24,
+      "removed_near_transparent_speckle_pixels": 6421,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/walk_l.png",
+          "sha256": "a4c3369447502ed41cb12479ba9a0b50bfce8ffc093149c6c772dc4e79641796"
+        },
+        "clean_body": {
+          "file": "clean_body/walk_l.png",
+          "sha256": "9751b76973dfc809596d4ac7bcb1c187149e9ce88e1783b97e76077ed17f543d"
+        },
+        "fx_under": {
+          "file": "fx_under/walk_l.png",
+          "sha256": "38ab2ce1fa491117a6a791026f197d1cb3477882c9fcb697d66dd722cb2b6a39"
+        },
+        "fx_over": {
+          "file": "fx_over/walk_l.png",
+          "sha256": "e3f5ba5c0dc1bedbf4ec8a232216c5435e2608ea2253a391bf59d7b3c0c591a3"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              219.9,
+              223.9
+            ],
+            "length": 163.56,
+            "height": 8.778,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              76,
+              51,
+              358,
+              317
+            ]
+          },
+          {
+            "center": [
+              210.6,
+              263.8
+            ],
+            "length": 194.857,
+            "height": 8,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              76,
+              51,
+              358,
+              317
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "walk_l"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 43938,
+        "overlay_material_pixels": 2897,
+        "opaque_body_pixels_preserved_outside_overlay": 430
+      }
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "f3c99effb3a4a86d6618f54d6ba5710badd1766dce5a1cc51215489bc426d79b",
+      "rgba_sha256": "ddcb55413812580cf52f4c88a560a5fbcbe57e77b6faa3ef6b2a394f5d84a9c3",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/attack_start.png",
+      "source_sha256": "1d5a6f0592692dba67f0e5dc024d733cfa13aacf0596a10fb519677628007001",
+      "base_origin": {
+        "x": 192.1875,
+        "y": 324.21875
+      },
+      "origin": {
+        "x": 191.94140625,
+        "y": 319.68164062
+      },
+      "pivot": {
+        "x": 0.4798535156,
+        "y": 0.7992041015
+      },
+      "duration_ms": 180,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 6,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        47,
+        88,
+        339,
+        325
+      ],
+      "clean_body_alpha_bounds": [
+        48,
+        89,
+        337,
+        323
+      ],
+      "material_alpha_bounds": [
+        35,
+        75,
+        350,
+        336
+      ],
+      "alpha_bounds": [
+        34,
+        74,
+        351,
+        337
+      ],
+      "gutter_px": 34,
+      "body_gutter_px": 48,
+      "fx_gutter_px": 34,
+      "removed_near_transparent_speckle_pixels": 5448,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/attack_start.png",
+          "sha256": "f3c99effb3a4a86d6618f54d6ba5710badd1766dce5a1cc51215489bc426d79b"
+        },
+        "clean_body": {
+          "file": "clean_body/attack_start.png",
+          "sha256": "74fce89be3fb2a66aec4a4239e1b8f96ccd608181f7d4b19f3034fe5699faafc"
+        },
+        "fx_under": {
+          "file": "fx_under/attack_start.png",
+          "sha256": "99bad418d8ce0d1d1d30cc2aa67cd587d788e48fbe666955f5fb4d0d6a8b8d7d"
+        },
+        "fx_over": {
+          "file": "fx_over/attack_start.png",
+          "sha256": "2cfc3e2e065b27a34502a69d2f4c6df182dfad8c7f43131fb2c4e816ec46ee1f"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              198.9,
+              240.2
+            ],
+            "length": 203.81,
+            "height": 8.0,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              52,
+              92,
+              334,
+              320
+            ]
+          },
+          {
+            "center": [
+              184.5,
+              274.4
+            ],
+            "length": 185.51,
+            "height": 8,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              52,
+              92,
+              334,
+              320
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "attack_start"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 42624,
+        "overlay_material_pixels": 3586,
+        "opaque_body_pixels_preserved_outside_overlay": 355
+      }
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "d23887cbe84b693702bf3079295bf8bd61eeee792b2a5eacf3ed0215ceb453e7",
+      "rgba_sha256": "ac7452a7c91fcfc64287e50341515c9b9b04e2a922abba096b9de1f8c2feab04",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/rookie_008/frames_400/attack_end.png",
+      "source_sha256": "78fbc003217009413c53db0eba61639d8098d4f6c974334278512bc9cd90752f",
+      "base_origin": {
+        "x": 168.75,
+        "y": 321.875
+      },
+      "origin": {
+        "x": 175.265625,
+        "y": 317.4140625
+      },
+      "pivot": {
+        "x": 0.4381640625,
+        "y": 0.7935351563
+      },
+      "duration_ms": 160,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.9675,
+        "x": 12,
+        "y": 6,
+        "resized_width": 387,
+        "resized_height": 387,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        13,
+        94,
+        376,
+        324
+      ],
+      "clean_body_alpha_bounds": [
+        22,
+        94,
+        378,
+        323
+      ],
+      "material_alpha_bounds": [
+        8,
+        81,
+        392,
+        336
+      ],
+      "alpha_bounds": [
+        7,
+        80,
+        393,
+        337
+      ],
+      "gutter_px": 7,
+      "body_gutter_px": 22,
+      "fx_gutter_px": 7,
+      "removed_near_transparent_speckle_pixels": 5828,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/attack_end.png",
+          "sha256": "d23887cbe84b693702bf3079295bf8bd61eeee792b2a5eacf3ed0215ceb453e7"
+        },
+        "clean_body": {
+          "file": "clean_body/attack_end.png",
+          "sha256": "42f986daa2eb64c30fc32ad5756a261669a0e95f45919a629812a686e3828407"
+        },
+        "fx_under": {
+          "file": "fx_under/attack_end.png",
+          "sha256": "97741a8ef312686b7ac07cd09b90ab46bfb3764cc402a497a30f03f2f2a6700f"
+        },
+        "fx_over": {
+          "file": "fx_over/attack_end.png",
+          "sha256": "c23af7b37780d9ade473c1dd001fc16ca0a79d6b775115b780d3e529fdaa3c89"
+        }
+      },
+      "fx": {
+        "seed": 1727161204,
+        "profile": "paradox-procedural-v1",
+        "slashes": [
+          {
+            "center": [
+              165.4,
+              241.3
+            ],
+            "length": 175.74,
+            "height": 8.0,
+            "hatch_phase": 1.502,
+            "body_bounds": [
+              25,
+              97,
+              328,
+              319
+            ]
+          },
+          {
+            "center": [
+              158.1,
+              274.6
+            ],
+            "length": 186.144,
+            "height": 8,
+            "hatch_phase": 3.4003,
+            "body_bounds": [
+              25,
+              97,
+              328,
+              319
+            ]
+          }
+        ],
+        "halo_radius_px": 18,
+        "state": "attack_end"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 39040,
+        "overlay_material_pixels": 2654,
+        "opaque_body_pixels_preserved_outside_overlay": 373
+      }
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "6276f26592201604a5289e0cf1745b9e1cc98a0f4b71c05938f0f8a81843f395"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "status": "AUTOMATED_FX_PENDING_REPRESENTATIVE_REVIEW",
+    "claim": "No per-creature manual review claimed."
+  }
+}

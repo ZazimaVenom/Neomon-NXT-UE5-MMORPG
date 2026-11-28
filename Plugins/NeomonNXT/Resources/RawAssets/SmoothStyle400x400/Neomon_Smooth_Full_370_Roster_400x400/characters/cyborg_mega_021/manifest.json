@@ -1,0 +1,426 @@
+{
+  "schema": "neomon-smooth-400-v1",
+  "id": "cyborg_mega_021",
+  "name": "Voidstatoramon",
+  "stage": "Mega",
+  "family": "cyborg_robotic",
+  "original_roster_id": "cyborg_mega_021",
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "source_canvas": {
+    "w": 1536,
+    "h": 1024
+  },
+  "source_cell": {
+    "w": 512,
+    "h": 512
+  },
+  "common_scale": 0.78125,
+  "extraction": {
+    "mode": "grid_cells"
+  },
+  "source_origins_space": "grid_cell",
+  "resampling": "LANCZOS_DOWNSAMPLE",
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "source_origin": {
+    "x": 256,
+    "y": 448
+  },
+  "origin": {
+    "x": 200.0,
+    "y": 350.0
+  },
+  "transparent_guard_px": 4,
+  "material_alpha_threshold_for_diagnostics_only": 32,
+  "source_origins": {
+    "idle": {
+      "x": 264,
+      "y": 469
+    },
+    "idle_2": {
+      "x": 256,
+      "y": 469
+    },
+    "walk_r": {
+      "x": 248,
+      "y": 465
+    },
+    "walk_l": {
+      "x": 244,
+      "y": 428
+    },
+    "attack_start": {
+      "x": 241,
+      "y": 426
+    },
+    "attack_end": {
+      "x": 247,
+      "y": 428
+    }
+  },
+  "registration": {
+    "kind": "visually_reviewed_pose_origins",
+    "note": "Use these per-pose body/ground anchor coordinates for game placement; see registration_review for estimation and approval method."
+  },
+  "registration_review": {
+    "source_sha256": "855c1ea3159bfbffe4358da315aee6cefa1e19961f081e5feee47b9bdb20bd3c",
+    "reviewer": "/root",
+    "notes": "Reviewed original reference and current repaired native400 contact. Humanoid ape warlord retains two arms/two legs, dark muzzle, gold visor, violet/gunmetal armor, triangular amber chest reactor, turbine shoulders and segmented tail. Idle2 clearly tips muzzle/helmet downward; opposite walking directions and bent-arm windup are distinct. Attack release now visibly retains a separate articulated claw hand below the two short wrist cannon barrels. Muzzle flash, fingers and all extremities are fully inside transparent bounds, with no visible background haze. Ground anchors meet planted feet.",
+    "proposal_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/qa/cyborg_mega_021/registration_proposal.json",
+    "contact_sha256": "251ed8d16c3ffcdc69d1e38062f8293946fc3a3069701b41cedce0b2aace2671",
+    "method": "Largest alpha>32 connected component; lowest supported central rows and lower support-span midpoint. Geometry only; manual review required.",
+    "status": "VISUALLY_APPROVED"
+  },
+  "source_sha256": "855c1ea3159bfbffe4358da315aee6cefa1e19961f081e5feee47b9bdb20bd3c",
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "eb4e246e0d39609cd3092e94361cda440cc707359ebf7f16748e4bc719f54be1",
+      "rgba_sha256": "422fb9109867eb1806f482462422a1bf0c4f92ddb69f2380c326f856fa45fc57",
+      "source_rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        28,
+        46,
+        463,
+        469
+      ],
+      "source_alpha_bounds": [
+        23,
+        42,
+        466,
+        478
+      ],
+      "alpha_bounds": [
+        18,
+        33,
+        364,
+        374
+      ],
+      "material_alpha_bounds": [
+        22,
+        36,
+        362,
+        367
+      ],
+      "largest_axis_occupancy": 0.85,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 206.25,
+        "y": 366.40625
+      },
+      "pivot": {
+        "x": 0.515625,
+        "y": 0.916015625
+      },
+      "duration_ms": 220
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "c404db795e290f9ae671ee4728302654fcb5a00a40e28f246da4c862a767c6a3",
+      "rgba_sha256": "9bd874d1dee9a8fe5e7ba1ec47c769792c4879961940fdb2b6375a215267ae44",
+      "source_rect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        26,
+        48,
+        455,
+        469
+      ],
+      "source_alpha_bounds": [
+        15,
+        21,
+        512,
+        504
+      ],
+      "alpha_bounds": [
+        12,
+        16,
+        400,
+        394
+      ],
+      "material_alpha_bounds": [
+        20,
+        37,
+        355,
+        367
+      ],
+      "largest_axis_occupancy": 0.8375,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 200.0,
+        "y": 366.40625
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.916015625
+      },
+      "duration_ms": 220
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "788e911e1328597db6a33afe947f8fe5b69181c90fea467d5d19fbf5f5cecd36",
+      "rgba_sha256": "04d403c1e0b6f7c8f022e589658208f1d2bec66b1acc97a467268470781777f6",
+      "source_rect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_material_alpha_bounds": [
+        8,
+        48,
+        464,
+        465
+      ],
+      "source_alpha_bounds": [
+        0,
+        31,
+        470,
+        468
+      ],
+      "alpha_bounds": [
+        0,
+        24,
+        367,
+        366
+      ],
+      "material_alpha_bounds": [
+        6,
+        37,
+        363,
+        363
+      ],
+      "largest_axis_occupancy": 0.8925,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 193.75,
+        "y": 363.28125
+      },
+      "pivot": {
+        "x": 0.484375,
+        "y": 0.908203125
+      },
+      "duration_ms": 150
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "786c9ba447fd2ed36ad9ac2c93fbd059bd87cd66fd0099e6dbf2a109988c1048",
+      "rgba_sha256": "e5311aa384e95f9b53c011a543f05ad96b17d64f2991b9054b6f90ebce65cfb3",
+      "source_rect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        30,
+        33,
+        482,
+        428
+      ],
+      "source_alpha_bounds": [
+        19,
+        19,
+        498,
+        435
+      ],
+      "alpha_bounds": [
+        15,
+        15,
+        389,
+        340
+      ],
+      "material_alpha_bounds": [
+        24,
+        26,
+        377,
+        334
+      ],
+      "largest_axis_occupancy": 0.8825,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 190.625,
+        "y": 334.375
+      },
+      "pivot": {
+        "x": 0.4765625,
+        "y": 0.8359375
+      },
+      "duration_ms": 150
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "4844940faee0f17d608f7c779d391dbd76534dbe4713916b749968dc8bf01f9e",
+      "rgba_sha256": "f191b2ee4d48de8b089c40d98f113aa7e70ddae291bc1316628ea080a0a50dda",
+      "source_rect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        21,
+        40,
+        462,
+        426
+      ],
+      "source_alpha_bounds": [
+        7,
+        33,
+        506,
+        512
+      ],
+      "alpha_bounds": [
+        5,
+        26,
+        395,
+        400
+      ],
+      "material_alpha_bounds": [
+        16,
+        31,
+        361,
+        333
+      ],
+      "largest_axis_occupancy": 0.8625,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 188.28125,
+        "y": 332.8125
+      },
+      "pivot": {
+        "x": 0.470703125,
+        "y": 0.83203125
+      },
+      "duration_ms": 180
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "8eb8ee585e4442a53f9bdf14b5b54200ff15ea25889dc3d766bbdce4d4db9eca",
+      "rgba_sha256": "4e71fec8585bbc5423f6f1db056064dcb6e2384961944afa1810cbadc565b366",
+      "source_rect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_material_alpha_bounds": [
+        10,
+        41,
+        502,
+        428
+      ],
+      "source_alpha_bounds": [
+        1,
+        34,
+        512,
+        476
+      ],
+      "alpha_bounds": [
+        1,
+        26,
+        400,
+        370
+      ],
+      "material_alpha_bounds": [
+        8,
+        32,
+        392,
+        334
+      ],
+      "largest_axis_occupancy": 0.96,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "origin": {
+        "x": 192.96875,
+        "y": 334.375
+      },
+      "pivot": {
+        "x": 0.482421875,
+        "y": 0.8359375
+      },
+      "duration_ms": 160
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "c2743636149c52a07a9a81307b7d7095ccedea7d55a07c850231c472596bec0b"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "source_sha256": "855c1ea3159bfbffe4358da315aee6cefa1e19961f081e5feee47b9bdb20bd3c",
+    "reviewer": "/root",
+    "notes": "Reviewed original reference and current repaired native400 contact. Humanoid ape warlord retains two arms/two legs, dark muzzle, gold visor, violet/gunmetal armor, triangular amber chest reactor, turbine shoulders and segmented tail. Idle2 clearly tips muzzle/helmet downward; opposite walking directions and bent-arm windup are distinct. Attack release now visibly retains a separate articulated claw hand below the two short wrist cannon barrels. Muzzle flash, fingers and all extremities are fully inside transparent bounds, with no visible background haze. Ground anchors meet planted feet.",
+    "checks": {
+      "original_character_identity_preserved": true,
+      "smooth_redrawn_art_not_pixel_upscale": true,
+      "face_and_limbs_clear_at_400": true,
+      "large_subject_occupancy": true,
+      "six_correct_distinct_poses": true,
+      "anatomy_and_equipment_consistent": true,
+      "complete_unclipped_poses_and_effects": true,
+      "transparent_background_clean": true,
+      "shared_scale_and_registration_reviewed": true
+    },
+    "status": "PASS"
+  }
+}
