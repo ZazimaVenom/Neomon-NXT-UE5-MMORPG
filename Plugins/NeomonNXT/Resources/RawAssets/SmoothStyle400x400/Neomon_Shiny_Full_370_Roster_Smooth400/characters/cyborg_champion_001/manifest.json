@@ -1,0 +1,1119 @@
+{
+  "schema": "neomon-shiny-procedural-400-v1",
+  "id": "cyborg_champion_001",
+  "name": "Kilnjawmon",
+  "display_name": "Shiny Kilnjawmon",
+  "stage": "Champion",
+  "stage_slug": "champion",
+  "family": "cyborg_robotic",
+  "variant": "shiny",
+  "method": "procedural_shiny_fx",
+  "palette": {
+    "method": "OKLab_constant_lightness_hue_rotation_v1",
+    "name": "Royal Azure",
+    "source_dominant_hue_degrees": 36.61183227216809,
+    "target_dominant_hue_degrees": 250,
+    "hue_rotation_degrees": -146.6118322721681,
+    "neutral_tint_chroma": 0.018,
+    "neutral_tint_hue_degrees": 250,
+    "chroma_scale": 1.025,
+    "gamut_iterations": 8,
+    "seed": 979500251,
+    "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+    "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+    "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+  },
+  "canvas": {
+    "w": 400,
+    "h": 400
+  },
+  "state_order": [
+    "idle",
+    "idle_2",
+    "walk_r",
+    "walk_l",
+    "attack_start",
+    "attack_end"
+  ],
+  "common_scale": 0.89,
+  "base_manifest_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/manifest.json",
+  "base_manifest_sha256": "24b6fb524445a92132efc392ff3d32d452b0c95bbdcf898a13584639287a87a8",
+  "base_sheet_sha256": "73c2bb80415b162b60cb020560f58dab7d6f02a01e7147cdd3f8799017c6af07",
+  "base_library_archive": {
+    "local_path": "/workspace/scratch/b544a55786d2/neomon_hd_work/deliverables/Neomon_Smooth400_Cyborg_Robotic_Roster.zip",
+    "saved_name": "Neomon_Smooth400_Cyborg_Robotic_Roster.zip",
+    "library_file_id": "libfile_00e269b78770819193d1f2fd649ed4a1",
+    "file_id": "file_000000000c2881fabbf545db6f18becd",
+    "current_version_number": 0
+  },
+  "canonical_roster": {
+    "path": "/workspace/scratch/b544a55786d2/neomon_hd_work/canonical_input_roster.json",
+    "sha256": "1802fd0feb6a56ea58944dcccaef03a97c394ca1f4d47469a79a3c01fb0102af",
+    "id": "cyborg_champion_001"
+  },
+  "style_reference": {
+    "path": "/workspace/scratch/b544a55786d2/upload/Fanglongmon_Frame_001.png",
+    "sha256": "3f26fec7daccdde18d4302fc7092d4bba7d9891e4023be5a1bbea62be3894466",
+    "library_file_id": "libfile_42896b7fab0c81918e13ad335082dc52"
+  },
+  "provenance": {
+    "method": "procedural_shiny_fx",
+    "renderer": "/workspace/scratch/b544a55786d2/neomon_shiny_work/automated/render_shiny.py",
+    "renderer_sha256": "a574a3fba4e589882db136a6ac158d93ba44efdd1ad28a4d1ef0f5b692ae60a9",
+    "config": {
+      "version": "shiny-procedural-v1",
+      "colors": {
+        "pale_gold": "#FFF48C",
+        "gold": "#FFD143",
+        "amber": "#FFA418",
+        "gold_rim": "#FFDD69",
+        "cream": "#FEFEE8"
+      },
+      "halo_radius_px": 20,
+      "safe_body_margin_px": 28,
+      "true_content_alpha_threshold": 32,
+      "cleanup": "Only alpha<32 pixels more than 3px from alpha>=32 material are removed; retained pixels are unmodified before common scaling.",
+      "stars_per_creature": [
+        4,
+        5
+      ],
+      "star_style": "cream four-point stars with gold rim and soft compact glow",
+      "compositing": "RGBA source-over; resampling uses premultiplied alpha",
+      "animation": "Existing pose art retained; same species palette in all six poses. Subtle idle twinkle and stronger compact attack_end gold glow.",
+      "authorization": "User requested a fast automated Shiny variety of all 370 original Smooth400 Neomon with alternate color hues, gold aura and star sparkles."
+    },
+    "ai_generation": false,
+    "note": "Deterministic Shiny recolor and gold FX applied to the original finished Smooth400 art. No imagegen or manual-redraw claim is made.",
+    "source_palette": "Species-specific constant-lightness OKLab hue rotation and restrained neutral tint preserve source shading and dark outlines. Original source_body layer remains available for exact comparison.",
+    "source_cleanup": "Only alpha<32 pixels more than 3px from alpha>=32 material are removed; retained pixels are unmodified before common scaling."
+  },
+  "registration": {
+    "kind": "inherited_base_origins_with_exact_common_scale_and_per_pose_translation",
+    "formula": "output_origin = base_origin * common_scale + frame.transform translation"
+  },
+  "frames": {
+    "idle": {
+      "file": "frames_400/idle.png",
+      "sha256": "28a0ece1a5c85e8cf7fece9ecad4b3e992d5e8bfa58e48f30ff37c4c12dd3b99",
+      "rgba_sha256": "bce50efd1b2a84353712568e1f56e944d2e359eb408f40344eeeb1007d69f59c",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/idle.png",
+      "source_sha256": "8005fe05cc0e777e1b72eb55fd85f2c0bfa625e676a3bd86bb46be35450c41d9",
+      "base_origin": {
+        "x": 200.0,
+        "y": 368.75
+      },
+      "origin": {
+        "x": 200.0,
+        "y": 350.1875
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.87546875
+      },
+      "duration_ms": 220,
+      "sheet_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 22,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        34,
+        96,
+        365,
+        369
+      ],
+      "clean_body_alpha_bounds": [
+        49,
+        105,
+        350,
+        353
+      ],
+      "material_alpha_bounds": [
+        35,
+        89,
+        356,
+        360
+      ],
+      "alpha_bounds": [
+        30,
+        85,
+        366,
+        370
+      ],
+      "gutter_px": 30,
+      "body_gutter_px": 47,
+      "fx_gutter_px": 30,
+      "removed_near_transparent_speckle_pixels": 2784,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/idle.png",
+          "sha256": "28a0ece1a5c85e8cf7fece9ecad4b3e992d5e8bfa58e48f30ff37c4c12dd3b99"
+        },
+        "source_body": {
+          "file": "source_body/idle.png",
+          "sha256": "10c170beeb303efc877d12d2b84ed8364cb0a0c43e14d5942395975922b646ac"
+        },
+        "clean_body": {
+          "file": "clean_body/idle.png",
+          "sha256": "3cbc39f46a51565bbe86f22ac0511e5bf42f7e5d7d0fc9ee35b27296d7d41aa7"
+        },
+        "fx_under": {
+          "file": "fx_under/idle.png",
+          "sha256": "9c199026cab50eb4447d76dc3da74d9de16682d38ebc0d419588ef69ad3f27bf"
+        },
+        "fx_over": {
+          "file": "fx_over/idle.png",
+          "sha256": "50c063ea524da8ce562fd9be3a59285d599a70c31b1a9c67c8159ad8caea915f"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              101,
+              155
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.0,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              252,
+              95
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 5.6,
+            "shape": "four_point_star",
+            "body_distance_px": 12.0,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              343,
+              231
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.0,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              266,
+              346
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 4.8,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              40,
+              332
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.1,
+            "shape": "four_point_star",
+            "body_distance_px": 12.0416,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "idle"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 43373,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 468
+      }
+    },
+    "idle_2": {
+      "file": "frames_400/idle_2.png",
+      "sha256": "dd6c2ed8c0595ce14fccc07d20e58a73bc613228cb5c5beb20dad5c32d8f338c",
+      "rgba_sha256": "088026717acf46ebc1e3d7e7fc8800d79a439f31fb0e18d83699b0e45da00097",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/idle_2.png",
+      "source_sha256": "c2dadbe4ae17198de8fdfa4764ca454837be591d59508f73f9a4059beb4b0845",
+      "base_origin": {
+        "x": 193.75,
+        "y": 368.75
+      },
+      "origin": {
+        "x": 194.4375,
+        "y": 350.1875
+      },
+      "pivot": {
+        "x": 0.48609375,
+        "y": 0.87546875
+      },
+      "duration_ms": 220,
+      "sheet_rect": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 22,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        28,
+        100,
+        360,
+        369
+      ],
+      "clean_body_alpha_bounds": [
+        44,
+        109,
+        345,
+        353
+      ],
+      "material_alpha_bounds": [
+        29,
+        101,
+        351,
+        359
+      ],
+      "alpha_bounds": [
+        24,
+        92,
+        362,
+        369
+      ],
+      "gutter_px": 24,
+      "body_gutter_px": 44,
+      "fx_gutter_px": 24,
+      "removed_near_transparent_speckle_pixels": 2944,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/idle_2.png",
+          "sha256": "dd6c2ed8c0595ce14fccc07d20e58a73bc613228cb5c5beb20dad5c32d8f338c"
+        },
+        "source_body": {
+          "file": "source_body/idle_2.png",
+          "sha256": "3d4419d9fbc1b46bb388226269fa1bff4f8c6e30dcd9af8f579b802e96e21fa3"
+        },
+        "clean_body": {
+          "file": "clean_body/idle_2.png",
+          "sha256": "f01eabd2b3b510532256828cf1eb0e2f661f8591baf80f15b964ff615d727caa"
+        },
+        "fx_under": {
+          "file": "fx_under/idle_2.png",
+          "sha256": "74232436f17144be621b6abae6e26b3dace02e0735945fd63026c9051c705617"
+        },
+        "fx_over": {
+          "file": "fx_over/idle_2.png",
+          "sha256": "a574bdbb6902e965782876638ae712056b8135c4b5cf1274cb1b411fbfb4cec9"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              120,
+              177
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.72,
+            "shape": "four_point_star",
+            "body_distance_px": 12.8062,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              243,
+              107
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 5.6,
+            "shape": "four_point_star",
+            "body_distance_px": 12.6491,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              334,
+              234
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.63,
+            "shape": "four_point_star",
+            "body_distance_px": 13.4536,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              262,
+              353
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 4.8,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              34,
+              334
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.649,
+            "shape": "four_point_star",
+            "body_distance_px": 13.0,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "idle_2"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 44099,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 397
+      }
+    },
+    "walk_r": {
+      "file": "frames_400/walk_r.png",
+      "sha256": "4d3fae4a9e83e00453ed127b164ab3bb7fda22e842fa794479c84280034a8b84",
+      "rgba_sha256": "38fc9faceda0d839f0025b68d3353047bdafb7a2956ad8f7219b539b358f7132",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/walk_r.png",
+      "source_sha256": "791ea9d6b1faf5b1a30471dc832fdfa07bf0962baf5037c2851d162d4d09cf8e",
+      "base_origin": {
+        "x": 192.96875,
+        "y": 368.75
+      },
+      "origin": {
+        "x": 193.7421875,
+        "y": 350.1875
+      },
+      "pivot": {
+        "x": 0.4843554688,
+        "y": 0.87546875
+      },
+      "duration_ms": 150,
+      "sheet_rect": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 22,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        16,
+        110,
+        370,
+        369
+      ],
+      "clean_body_alpha_bounds": [
+        33,
+        118,
+        354,
+        353
+      ],
+      "material_alpha_bounds": [
+        21,
+        110,
+        361,
+        367
+      ],
+      "alpha_bounds": [
+        16,
+        101,
+        371,
+        372
+      ],
+      "gutter_px": 16,
+      "body_gutter_px": 33,
+      "fx_gutter_px": 16,
+      "removed_near_transparent_speckle_pixels": 2856,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/walk_r.png",
+          "sha256": "4d3fae4a9e83e00453ed127b164ab3bb7fda22e842fa794479c84280034a8b84"
+        },
+        "source_body": {
+          "file": "source_body/walk_r.png",
+          "sha256": "6787b611fb735f6d7cc8f6f2bb214e9fdff57007aa62eb86d30fc55dec3117b7"
+        },
+        "clean_body": {
+          "file": "clean_body/walk_r.png",
+          "sha256": "830ecb625b0cb594e62896067341ff172674efa202c4392fe58aed7a7a61a352"
+        },
+        "fx_under": {
+          "file": "fx_under/walk_r.png",
+          "sha256": "c3639bc0c173f8aaf5cd2ff9559d64e476f7ef7cb04415daaa645d0852cf1830"
+        },
+        "fx_over": {
+          "file": "fx_over/walk_r.png",
+          "sha256": "9df03843c2459eca831679c935f0c77ce73158092a805bca7ede5857acae2cb8"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              113,
+              171
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.0,
+            "shape": "four_point_star",
+            "body_distance_px": 10.198,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              242,
+              116
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 5.6,
+            "shape": "four_point_star",
+            "body_distance_px": 13.6015,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              349,
+              234
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.0,
+            "shape": "four_point_star",
+            "body_distance_px": 10.6301,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              267,
+              361
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 4.8,
+            "shape": "four_point_star",
+            "body_distance_px": 13.0,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              26,
+              340
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.1,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "walk_r"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 44675,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 406
+      }
+    },
+    "walk_l": {
+      "file": "frames_400/walk_l.png",
+      "sha256": "b0bcb061d14d2bab9229cef048d9a681ba7e3f2bf6db92adda29b01d5a53d231",
+      "rgba_sha256": "1abe8bfa2308a4b6fa7b165701423577dd076a2623ff2545a9fce2fe9b3ee93f",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/walk_l.png",
+      "source_sha256": "0ed51eebbc882b7e2b133d198fe6a2264699169351615d32120d8ea6c97c37b8",
+      "base_origin": {
+        "x": 213.28125,
+        "y": 334.375
+      },
+      "origin": {
+        "x": 207.8203125,
+        "y": 319.59375
+      },
+      "pivot": {
+        "x": 0.5195507812,
+        "y": 0.798984375
+      },
+      "duration_ms": 150,
+      "sheet_rect": {
+        "x": 0,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 18,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        30,
+        80,
+        397,
+        335
+      ],
+      "clean_body_alpha_bounds": [
+        42,
+        91,
+        374,
+        322
+      ],
+      "material_alpha_bounds": [
+        37,
+        86,
+        380,
+        328
+      ],
+      "alpha_bounds": [
+        26,
+        75,
+        391,
+        339
+      ],
+      "gutter_px": 9,
+      "body_gutter_px": 26,
+      "fx_gutter_px": 9,
+      "removed_near_transparent_speckle_pixels": 2768,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/walk_l.png",
+          "sha256": "b0bcb061d14d2bab9229cef048d9a681ba7e3f2bf6db92adda29b01d5a53d231"
+        },
+        "source_body": {
+          "file": "source_body/walk_l.png",
+          "sha256": "19024360e9c3c96ab2678f9d1dd536bbd2d12144dcec2f98bfe018a958e0ef37"
+        },
+        "clean_body": {
+          "file": "clean_body/walk_l.png",
+          "sha256": "17a40d814b1f75b8c0bf72b43e54a46d42484c2442bf40c0064adfd48bdececd"
+        },
+        "fx_under": {
+          "file": "fx_under/walk_l.png",
+          "sha256": "05a80a9fd933ddc8d0f12820684e4f9d2cd4a8e82f5647f5bc117327a6064502"
+        },
+        "fx_over": {
+          "file": "fx_over/walk_l.png",
+          "sha256": "336e33f060cfa07dc501b649a310d2ccafc003cce30f71cc3dcf62f89067b3a9"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              77,
+              117
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.0,
+            "shape": "four_point_star",
+            "body_distance_px": 11.3137,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              229,
+              110
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 5.6,
+            "shape": "four_point_star",
+            "body_distance_px": 12.3693,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              352,
+              203
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.0,
+            "shape": "four_point_star",
+            "body_distance_px": 11.3137,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              255,
+              318
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 4.8,
+            "shape": "four_point_star",
+            "body_distance_px": 13.3417,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              47,
+              295
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.1,
+            "shape": "four_point_star",
+            "body_distance_px": 12.7279,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "walk_l"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 44095,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 448
+      }
+    },
+    "attack_start": {
+      "file": "frames_400/attack_start.png",
+      "sha256": "cbec256d84ea3c372f1ef54e9c6cae77f1e7f7b0fd45a614276b399ddbb8d748",
+      "rgba_sha256": "9596feb24015c144b136cdf3d703e2c9dda2e668c0c54b55f30496cf7ae26c0f",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/attack_start.png",
+      "source_sha256": "16c3833516f89fb916ac235406a1bd7d154c70adda3d0b3d9e50373fb6a35e49",
+      "base_origin": {
+        "x": 201.5625,
+        "y": 328.90625
+      },
+      "origin": {
+        "x": 201.390625,
+        "y": 314.7265625
+      },
+      "pivot": {
+        "x": 0.5034765625,
+        "y": 0.7868164063
+      },
+      "duration_ms": 180,
+      "sheet_rect": {
+        "x": 400,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 22,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        27,
+        88,
+        376,
+        329
+      ],
+      "clean_body_alpha_bounds": [
+        43,
+        97,
+        360,
+        317
+      ],
+      "material_alpha_bounds": [
+        29,
+        82,
+        366,
+        327
+      ],
+      "alpha_bounds": [
+        24,
+        78,
+        376,
+        334
+      ],
+      "gutter_px": 24,
+      "body_gutter_px": 40,
+      "fx_gutter_px": 24,
+      "removed_near_transparent_speckle_pixels": 3504,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/attack_start.png",
+          "sha256": "cbec256d84ea3c372f1ef54e9c6cae77f1e7f7b0fd45a614276b399ddbb8d748"
+        },
+        "source_body": {
+          "file": "source_body/attack_start.png",
+          "sha256": "bb64a1f80d3c2ba303f9def50284fa994e20aa041e6285fcf0401c43d7e88768"
+        },
+        "clean_body": {
+          "file": "clean_body/attack_start.png",
+          "sha256": "7667caded44c28bf22c03c0a3c6ddc6b274fbbc4c1fe7e120348a9761017b4c4"
+        },
+        "fx_under": {
+          "file": "fx_under/attack_start.png",
+          "sha256": "c75474f71d5b1c10f02db3a2d41f33d197bb2cc88a2e798b0361aba4ffe7c4f9"
+        },
+        "fx_over": {
+          "file": "fx_over/attack_start.png",
+          "sha256": "daaff38a7457c4b7b536ff59bb1f9cc7eb40a3abd72174e44e3ed55dcc83b276"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              74,
+              120
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.0,
+            "shape": "four_point_star",
+            "body_distance_px": 10.8167,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              234,
+              88
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 5.6,
+            "shape": "four_point_star",
+            "body_distance_px": 13.8924,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              341,
+              207
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.0,
+            "shape": "four_point_star",
+            "body_distance_px": 12.0416,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              252,
+              321
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 4.8,
+            "shape": "four_point_star",
+            "body_distance_px": 13.6015,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              34,
+              304
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.1,
+            "shape": "four_point_star",
+            "body_distance_px": 13.0,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "attack_start"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 41556,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 363
+      }
+    },
+    "attack_end": {
+      "file": "frames_400/attack_end.png",
+      "sha256": "76ffdefdf9f65cddf0d1b0eae4403f282a166bb28101b18bb413b663c33373f8",
+      "rgba_sha256": "4c7e62b368df5dc8c6e1262ca3a4571c19ad1d284292dd8b4cf4159a218971ae",
+      "source_file": "/workspace/scratch/b544a55786d2/neomon_hd_work/output/characters/cyborg_champion_001/frames_400/attack_end.png",
+      "source_sha256": "d5098cb7aa2105e38ef40f1a117e493ad843b0475113ca16da2e8d0897a9f6da",
+      "base_origin": {
+        "x": 200.0,
+        "y": 326.5625
+      },
+      "origin": {
+        "x": 200.0,
+        "y": 312.640625
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.7816015625
+      },
+      "duration_ms": 160,
+      "sheet_rect": {
+        "x": 800,
+        "y": 400,
+        "w": 400,
+        "h": 400
+      },
+      "transform": {
+        "scale": 0.89,
+        "x": 22,
+        "y": 22,
+        "resized_width": 356,
+        "resized_height": 356,
+        "resampling": "premultiplied_RGBA_LANCZOS"
+      },
+      "source_material_alpha_bounds": [
+        7,
+        95,
+        393,
+        327
+      ],
+      "clean_body_alpha_bounds": [
+        26,
+        104,
+        375,
+        316
+      ],
+      "material_alpha_bounds": [
+        14,
+        89,
+        387,
+        322
+      ],
+      "alpha_bounds": [
+        9,
+        85,
+        392,
+        332
+      ],
+      "gutter_px": 8,
+      "body_gutter_px": 25,
+      "fx_gutter_px": 8,
+      "removed_near_transparent_speckle_pixels": 3268,
+      "layers": {
+        "frames_400": {
+          "file": "frames_400/attack_end.png",
+          "sha256": "76ffdefdf9f65cddf0d1b0eae4403f282a166bb28101b18bb413b663c33373f8"
+        },
+        "source_body": {
+          "file": "source_body/attack_end.png",
+          "sha256": "e3f526a1b2abac5d29f17704e21ea7fdea623806625b3af537f09ebfba81e174"
+        },
+        "clean_body": {
+          "file": "clean_body/attack_end.png",
+          "sha256": "3c3ebf1da2279829befe41ed9d592835736204de166c0fa22c2f1521e07f691d"
+        },
+        "fx_under": {
+          "file": "fx_under/attack_end.png",
+          "sha256": "acb41f03a35ae1c470bdd839ef3a4e2f8da7d158d290344c7e57776c607d25b1"
+        },
+        "fx_over": {
+          "file": "fx_over/attack_end.png",
+          "sha256": "6e74e7d79e707568aab3f3d18640da5db5c782d687b4befe736e8f14381bf4c1"
+        }
+      },
+      "recolor_parameters": {
+        "method": "OKLab_constant_lightness_hue_rotation_v1",
+        "name": "Royal Azure",
+        "source_dominant_hue_degrees": 36.61183227216809,
+        "target_dominant_hue_degrees": 250,
+        "hue_rotation_degrees": -146.6118322721681,
+        "neutral_tint_chroma": 0.018,
+        "neutral_tint_hue_degrees": 250,
+        "chroma_scale": 1.025,
+        "gamut_iterations": 8,
+        "seed": 979500251,
+        "dark_line_protection": "preserve exact RGB when maxRGB<=30; fade hue rotation below OKLabL=.22",
+        "lightness": "OKLab L retained; only chroma is reduced to fit sRGB gamut",
+        "consistency": "identical parameters for all six poses; no per-pose palette analysis"
+      },
+      "fx": {
+        "seed": 3144269823,
+        "profile": "shiny-procedural-v1",
+        "stars": [
+          {
+            "center": [
+              96,
+              144
+            ],
+            "anchor_angle_degrees": -142.12339467345666,
+            "vertical_radius_px": 8.64,
+            "shape": "four_point_star",
+            "body_distance_px": 13.4536,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              221,
+              95
+            ],
+            "anchor_angle_degrees": -73.58948461333821,
+            "vertical_radius_px": 6.048,
+            "shape": "four_point_star",
+            "body_distance_px": 12.0,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              381,
+              203
+            ],
+            "anchor_angle_degrees": -3.2911579136908404,
+            "vertical_radius_px": 7.56,
+            "shape": "four_point_star",
+            "body_distance_px": 10.0,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              235,
+              307
+            ],
+            "anchor_angle_degrees": 62.24866214248857,
+            "vertical_radius_px": 5.184,
+            "shape": "four_point_star",
+            "body_distance_px": 14.0,
+            "glow_radius_px": 12
+          },
+          {
+            "center": [
+              19,
+              305
+            ],
+            "anchor_angle_degrees": 151.3177487042545,
+            "vertical_radius_px": 6.588,
+            "shape": "four_point_star",
+            "body_distance_px": 12.083,
+            "glow_radius_px": 12
+          }
+        ],
+        "halo_radius_px": 20,
+        "state": "attack_end"
+      },
+      "diagnostics": {
+        "clean_body_visible_pixels": 42275,
+        "overlay_material_pixels": 0,
+        "opaque_body_pixels_preserved_outside_overlay": 415
+      }
+    }
+  },
+  "sheet": {
+    "file": "sheet_400.png",
+    "w": 1200,
+    "h": 800,
+    "sha256": "09bfcb2b854dc1be0f6ec26195d7586359fd65f2163009c946db2f86acb3f40c"
+  },
+  "animations": {
+    "idle": [
+      "idle",
+      "idle_2"
+    ],
+    "attack": [
+      "attack_start",
+      "attack_end"
+    ]
+  },
+  "walk_note": "walk_r and walk_l are one directional pose each; this set contains the six requested frames, not a full multiframe walk cycle.",
+  "visual_review": {
+    "status": "AUTOMATED_FX_PENDING_REPRESENTATIVE_REVIEW",
+    "claim": "Representative palette/FX pilot review only; no per-creature manual review claimed."
+  }
+}
